@@ -1,0 +1,59 @@
+<section class="pp-worlds"><div class="page-width">
+  <div class="pp-head"><h2>{{ section.settings.title | escape }}</h2><a class="pp-link" href="{{ section.settings.more }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
+  <div class="pp-cats">
+  {% for block in section.blocks %}
+    {% assign cat = block.settings.category %}
+    {% assign photo = block.settings.photo | default: cat.image | default: cat.products.first.featured_image %}
+    <a href="{{ cat.url }}" {{ block.shopify_attributes }}>
+      {% if photo != blank %}{{ photo | image_url: width: 820 | image_tag: widths: '220,350,500,700,820', sizes: '(max-width: 760px) 45vw, 22vw', loading: 'lazy', alt: '' }}{% endif %}
+      <span>{{ cat.title | escape }} <span aria-hidden="true">↗</span></span>
+    </a>
+  {% endfor %}
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "Shop by routine",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "url",
+      "id": "more",
+      "label": "More link"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "More label"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "category",
+          "label": "Category"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Portrait"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by routine"
+    }
+  ]
+}
+{% endschema %}

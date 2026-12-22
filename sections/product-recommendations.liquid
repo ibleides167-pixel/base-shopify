@@ -44,7 +44,7 @@
 {%- assign sub = product.metafields.custom.subcategory.value -%}
 {%- assign src = blank -%}
 {%- for c in product.collections -%}
-  {%- if c.handle == 'face' or c.handle == 'hair' or c.handle == 'body' or c.handle == 'wellness-accessories' -%}
+  {%- if c.handle == 'face-skin' or c.handle == 'hair-scalp' or c.handle == 'body-care' or c.handle == 'wellness' -%}
     {%- assign src = c -%}{%- break -%}
   {%- endif -%}
 {%- endfor -%}
@@ -79,14 +79,5 @@
     </div>
   </div></section>
 {%- endif -%}
-<script>
-(function(){
-  var desc=document.querySelector('.description-content');
-  if(!desc) return;
-  Array.prototype.slice.call(desc.querySelectorAll('p')).forEach(function(p){
-    var t=(p.textContent||'').trim().toLowerCase();
-    if(t.length<70 && t.indexOf('free uk delivery')===0) p.parentNode.removeChild(p);
-  });
-})();
-</script>
+
 {% schema %}{"name":"Product recommendations","settings":[{"type":"text","id":"heading","label":"Heading","default":"You may also like"}]}{% endschema %}

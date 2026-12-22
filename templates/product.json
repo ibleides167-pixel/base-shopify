@@ -12,43 +12,77 @@
     "main": {
       "type": "main-product-premium",
       "settings": {
-        "media_limit": 6,
-        "trust_1": "Free tracked UK delivery",
-        "trust_2": "30-day returns",
+        "media_limit": 8,
+        "trust_1": "Delivery & returns",
+        "trust_2": "Warranty & support",
         "show_buy_with": true
       }
     },
     "recommendations": {
       "type": "product-recommendations",
-      "settings": { "heading": "You may also like" }
+      "settings": {
+        "heading": "You may also like"
+      }
     },
     "faq": {
       "type": "faq",
-      "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Free tracked delivery anywhere in the UK on every order. Orders are typically delivered within <strong>5 to 9 business days</strong>, and you get a tracking link by email as soon as your parcel ships.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "Can I return it if it is not right for me?", "answer": "<p>Yes. You have <strong>30 days from delivery</strong> to return it, longer than the 14 days required by law. If an item arrives faulty, we cover the postage both ways.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "How long until I see results?", "answer": "<p>It depends on the device. Massage and depuffing are immediate, while skin tone and firmness usually take six to eight weeks of regular use. We would rather be honest than over-promise.</p>" } },
-        "q4": { "type": "question", "settings": { "question": "Is it safe for me to use?", "answer": "<p>Check the <strong>Safety &amp; precautions</strong> tab above before your first use. If you are pregnant, have a pacemaker or another medical condition, speak to your GP first.</p>" } },
-        "q5": { "type": "question", "settings": { "question": "Is checkout secure?", "answer": "<p>Payments run through Shopify's encrypted checkout, so we never see or store your card details.</p>" } }
-      },
-      "block_order": ["q1", "q2", "q3", "q4", "q5"],
       "settings": {
-        "eyebrow": "FAQ",
-        "heading": "Questions, answered",
-        "subheading": "About this product first, then delivery and returns.",
+        "eyebrow": "Help & advice",
+        "heading": "Before you choose",
         "use_product_faq": true
-      }
+      },
+      "blocks": {
+        "b0": {
+          "type": "question",
+          "settings": {
+            "question": "How can I choose a device?",
+            "answer": "<p>Our <a href=\"/pages/shop-by-concern\">shopping guide</a> groups devices by area and routine. You can also <a href=\"/pages/compare-facial-devices\">compare facial devices</a> side by side.</p>"
+          }
+        },
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for my device?",
+            "answer": "<p>Follow the instructions supplied with your model. See our <a href=\"/pages/device-care-safety\">device care and safety guide</a> for more information.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find delivery and return details?",
+            "answer": "<p>Check <a href=\"/pages/delivery-returns\">delivery and returns</a> for current UK shipping information and how to request a return.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I check warranty cover?",
+            "answer": "<p>Cover depends on the device. Read our <a href=\"/pages/warranty\">warranty guide</a> or <a href=\"/pages/contact\">contact us</a> with the model name.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "heading": "Join the Velkrova list",
-        "text": "Early access to new devices and subscriber-only offers.",
-        "placeholder": "Your email",
+        "heading": "The Peony & Pulse letter",
+        "text": "New arrivals, simple routines and tips for your devices.",
+        "placeholder": "Your email address",
         "button_label": "Sign up",
-        "success": "Thanks - you are on the list."
+        "success": "Thank you for joining."
       }
     }
   },
-  "order": ["main", "recommendations", "faq", "newsletter"]
+  "order": [
+    "main",
+    "recommendations",
+    "faq",
+    "newsletter"
+  ]
 }

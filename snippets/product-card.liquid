@@ -11,7 +11,7 @@
   assign p = v.price
   assign cap = v.compare_at_price
   assign pct = 0
-  if cap > p
+  if cap > p and p == product.price_min
     assign pct = cap | minus: p | times: 100 | divided_by: cap
   endif
 -%}
@@ -31,9 +31,9 @@
       {%- endif -%}
     </div>
     <div class="card-content">
-      <h3>{{ product.title }}</h3>
-      <span class="price">{%- if product.price_varies -%}From {% endif %}{{ p | money }}</span>
-      {%- if cap > p -%}<span class="compare">{{ cap | money }}</span>{%- endif -%}
+      <h3>{{ product.title | escape }}</h3>
+      <span class="price">{%- if product.price_varies -%}From {{ product.price_min | money }}{% else %}{{ p | money }}{% endif %}</span>
+      {%- if pct > 0 -%}<span class="compare">{{ cap | money }}</span>{%- endif -%}
     </div>
   </a>
 </article>

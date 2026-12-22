@@ -10,6 +10,9 @@
   if benefits == blank
     assign benefits = product.metafields.custom.benefits.value
   endif
+  if product.metafields.custom.key_benefits.type == 'multi_line_text_field' or product.metafields.custom.benefits.type == 'multi_line_text_field'
+    assign benefits = benefits | newline_to_br | split: '<br />'
+  endif
   assign promo = product.metafields.custom.promo_message.value
   assign hero_img = v.featured_image | default: product.featured_image
 -%}
@@ -73,7 +76,7 @@
 
 <section class="product-main">
   <div class="page-width">
-    <div class="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> &rsaquo; {%- if product.collections.first -%} <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> &rsaquo;{%- endif -%} {{ product.title }}</div>
+    <div class="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> &rsaquo; {% if product.collections.first %} <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> &rsaquo;{% endif %} {{ product.title | escape }}</div>
     <div class="product-layout">
       <div class="product-gallery">
 
@@ -117,10 +120,7 @@
       </div>
 
       <div class="product-info">
-        {%- assign urgency = '' -%}
-        {%- if product.tags contains 'best-seller' or product.tags contains 'Best seller' -%}{%- assign urgency = 'Selling fast' -%}{%- endif -%}
-        {%- if urgency != blank -%}<span class="pdp-pill">{{ urgency }}</span>{%- endif -%}
-        <h1 class="product-title">{{ product.title }}</h1>
+        <h1 class="product-title">{{ product.title | escape }}</h1>
 
         {%- if promo != blank -%}<p class="vk-promo">{{ promo }}</p>{%- endif -%}
 
@@ -130,17 +130,14 @@
           <span class="save-inline" data-product-save{% unless v.compare_at_price > v.price %} hidden{% endunless %}>{% if v.compare_at_price > v.price %}Save {{ v.compare_at_price | minus: v.price | money }}{% endif %}</span>
         </div>
 
-        <p class="pdp-stock{% unless product.available %} pdp-stock--out{% endunless %}"><span class="pdp-stock__dot"></span>{% if product.available %}In stock, ready to ship{% else %}Currently out of stock{% endif %}</p>
+        <p class="pdp-stock{% unless product.available %} pdp-stock--out{% endunless %}"><span class="pdp-stock__dot"></span>{% if product.available %}In stock{% else %}Currently out of stock{% endif %}</p>
 
-        <div class="pdp-trust">
-          <span class="pdp-trust__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-2 8.5-6 8.5-11.5V5L12 2.5 3.5 5v4.5C3.5 15 7 19 12 21z"/><path d="M8.6 11.4l2.3 2.3 4.5-5"/></svg><span>{{ section.settings.trust_1 | default: 'Cruelty-free & vegan' }}</span></span>
-          <span class="pdp-trust__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.4 3.2 5.4 4.2 7.5 4.2 0 7.4-3.3 11.6-7.5 14.3C7.8 18.8 4.5 14.6 4.5 7.2 6.6 7.2 9.6 6.2 12 3z"/></svg><span>{{ section.settings.trust_2 | default: 'Dermatologist tested' }}</span></span>
-        </div>
+
 
         {%- if benefits and benefits.size > 0 -%}
           <ul class="vk-benefits">
             {%- for b in benefits limit: 3 -%}
-              <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.4 3.4 7.6-7.8"/></svg><span>{{ b }}</span></li>
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.4 3.4 7.6-7.8"/></svg><span>{{ b | strip | escape }}</span></li>
             {%- endfor -%}
           </ul>
         {%- endif -%}
@@ -200,7 +197,7 @@
                 {%- endfor -%}
               </div>
             {%- else -%}
-              <div class="variant-options">
+              <div class="variant-options{% if product.variants.size == 1 %} variant-options--single{% endif %}">
                 <span class="variant-label">{{ product.options_with_values | map: 'name' | join: ' / ' }}</span>
                 <div class="variant-pills">
                   {%- for variant in product.variants -%}
@@ -214,7 +211,7 @@
             {%- endif -%}
           {%- endunless -%}
           <input type="hidden" name="id" value="{{ v.id }}" data-variant-id>
-          <span class="variant-label">Quantity</span>
+          <label for="Quantity" class="variant-label pp-quantity">Quantity</label>
           <div class="qty-stepper">
             <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
             <input class="qty" id="Quantity" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric" aria-label="Quantity">
@@ -227,9 +224,13 @@
           <div class="payment-row product-payments">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endfor -%}</div>
         {%- endif -%}
 
+        <div class="pdp-trust">
+          <a class="pdp-trust__item" href="/pages/delivery-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-2 8.5-6 8.5-11.5V5L12 2.5 3.5 5v4.5C3.5 15 7 19 12 21z"/><path d="M8.6 11.4l2.3 2.3 4.5-5"/></svg><span>{{ section.settings.trust_1 | default: 'Delivery & returns' }}</span></a>
+          <a class="pdp-trust__item" href="/pages/warranty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.4 3.2 5.4 4.2 7.5 4.2 0 7.4-3.3 11.6-7.5 14.3C7.8 18.8 4.5 14.6 4.5 7.2 6.6 7.2 9.6 6.2 12 3z"/></svg><span>{{ section.settings.trust_2 | default: 'Warranty & support' }}</span></a>
+        </div>
         {%- if section.settings.show_buy_with -%}
           {%- assign biw = blank -%}
-          {%- assign biw_src = collections['best-sellers'] -%}
+          {%- assign biw_src = collections['beauty-tech-picks'] -%}
           {%- if biw_src == blank or biw_src.products_count < 2 -%}{%- assign biw_src = product.collections.first -%}{%- endif -%}
           {%- for p in biw_src.products -%}
             {%- if p.id != product.id and p.available -%}{%- assign biw = p -%}{%- break -%}{%- endif -%}
@@ -242,10 +243,11 @@
                 <a class="biw__title" href="{{ biw.url }}">{{ biw.title }}</a>
                 <span class="biw__price">{{ biw.price | money }}</span>
               </div>
+              {% if biw.variants.size > 1 %}<a class="biw__btn" href="{{ biw.url }}">Options</a>{% else %}
               {%- form 'product', biw -%}
                 <input type="hidden" name="id" value="{{ biw.selected_or_first_available_variant.id }}">
                 <button class="biw__btn" type="submit">Quick add</button>
-              {%- endform -%}
+              {%- endform -%}{% endif %}
             </div>
           {%- endif -%}
         {%- endif -%}
@@ -253,7 +255,7 @@
         <div class="pdp-accordion">
           <div class="vk-acc">
             {%- if product.description != blank -%}
-              <details class="vk-acc__item" open>
+              <details class="vk-acc__item">
                 <summary><span>Description</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
                 <div class="vk-acc__body description-content">{{ product.description }}</div>
               </details>
@@ -265,19 +267,6 @@
     </div>
   </div>
 </section>
-
-<div class="marquee marquee--brand" aria-label="Store benefits">
-  <div class="marquee-track">
-    {%- for pass in (1..6) -%}
-      <div class="marquee-group"{% unless forloop.first %} aria-hidden="true"{% endunless %}>
-        <span class="marquee-item">{% render 'icon', name: 'truck' %}<span>Free UK delivery on every order</span></span>
-        <span class="marquee-item">{% render 'icon', name: 'return' %}<span>30-day returns</span></span>
-        <span class="marquee-item">{% render 'icon', name: 'pin' %}<span>Tracked shipping</span></span>
-        <span class="marquee-item">{% render 'icon', name: 'shield' %}<span>Secure checkout</span></span>
-      </div>
-    {%- endfor -%}
-  </div>
-</div>
 
 {% render 'vk-pdp-editorial', section: section %}
 
@@ -305,7 +294,6 @@
   var firstSlide = strip ? strip.querySelector('[data-vk-slot="first"]') : null;
   var dotWrap = document.querySelector('[data-vk-mdots]');
   var stickyPrice = document.querySelector('[data-sticky-price]');
-  var addPrice = document.querySelector('[data-add-price]');
 
   var slideDefault = firstSlide ? { src: firstSlide.src, srcset: firstSlide.srcset } : null;
 
@@ -346,10 +334,11 @@
       if (idField) idField.value = input.value;
       if (priceEl) priceEl.textContent = input.dataset.price || '';
       if (stickyPrice) stickyPrice.textContent = input.dataset.price || '';
-      if (addPrice) addPrice.textContent = input.dataset.price ? ('· ' + input.dataset.price) : '';
       if (cmp) { cmp.textContent = input.dataset.compare || ''; cmp.hidden = !input.dataset.compare; }
       if (sav) { sav.textContent = input.dataset.save ? ('Save ' + input.dataset.save) : ''; sav.hidden = !input.dataset.save; }
       showVariantImage(input.dataset.imgId, input.dataset.imgSrc);
+      var live = document.querySelector('[data-add-price]');
+      if (live) live.textContent = '· ' + input.dataset.price;
     });
   });
 
@@ -421,10 +410,10 @@
     });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { bar.classList.toggle('is-on', !en.isIntersecting); });
+        entries.forEach(function (en) { bar.classList.toggle('is-on', en.boundingClientRect.bottom < 0); });
       }, { rootMargin: '0px 0px -10px 0px' }).observe(mainBtn);
     }
   }
 })();
 </script>
-{% schema %}{"name":"Main product premium","settings":[{"type":"range","id":"media_limit","label":"Images to show","min":3,"max":10,"step":1,"default":5},{"type":"header","content":"Trust badges"},{"type":"text","id":"trust_1","label":"Trust badge 1","default":"Cruelty-free & vegan"},{"type":"text","id":"trust_2","label":"Trust badge 2","default":"Dermatologist tested"},{"type":"header","content":"Upsell"},{"type":"checkbox","id":"show_buy_with","label":"Show \"Buy it with\" card","default":true}]}{% endschema %}
+{% schema %}{"name":"Main product premium","settings":[{"type":"range","id":"media_limit","label":"Images to show","min":3,"max":10,"step":1,"default":5},{"type":"header","content":"Trust badges"},{"type":"text","id":"trust_1","label":"Trust badge 1","default":"Delivery & returns"},{"type":"text","id":"trust_2","label":"Trust badge 2","default":"Warranty & support"},{"type":"header","content":"Upsell"},{"type":"checkbox","id":"show_buy_with","label":"Show \"Buy it with\" card","default":true}]}{% endschema %}

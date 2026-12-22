@@ -1,0 +1,9 @@
+<div class="page-width pp-contact">{% form 'contact' %}
+  {% if form.posted_successfully? %}<p role="status">Thank you. We’ve received your message.</p>{% endif %}
+  {{ form.errors | default_errors }}
+  <label>Name<input name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"></label>
+  <label>Email<input name="contact[email]" type="email" autocomplete="email" value="{{ form.email | escape }}" required></label>
+  <label>Message<textarea name="contact[body]" rows="5" required>{{ form.body | escape }}</textarea></label>
+  <button class="btn" type="submit">Send message</button>
+{% endform %}</div>
+{% schema %}{"name":"Contact form","settings":[]}{% endschema %}

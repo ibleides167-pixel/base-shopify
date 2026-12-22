@@ -9,8 +9,9 @@
  */
 {
   "current": {
-    "color_primary": "#073f3a",
+    "color_primary": "#542237",
     "color_background": "#ffffff",
+    "favicon": "shopify://shop_images/Logo_de_Peonia_com_Pulso_Neon-png-webp.webp",
     "content_for_index": []
   },
   "presets": {}

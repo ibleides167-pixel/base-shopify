@@ -3,19 +3,16 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="canonical" href="{{ canonical_url }}">
-  <title>{{ page_title }}{% unless page_title contains shop.name %} - {{ shop.name | strip }}{% endunless %}</title>
+  <title>{{ page_title | escape }}{% unless page_title contains shop.name %} - {{ shop.name | strip }}{% endunless %}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
-  <link rel="icon" type="image/png" href="https://cdn.shopify.com/s/files/1/0748/0429/7797/files/ChatGPT_Image_26_de_jul._de_2026_17_57_22.png?v=1785103014&width=64">
-  <link rel="apple-touch-icon" href="https://cdn.shopify.com/s/files/1/0748/0429/7797/files/ChatGPT_Image_26_de_jul._de_2026_17_57_22.png?v=1785103014&width=180">
+  {%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap">
   {{ content_for_header }}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   {{ 'velkrova-refine.css' | asset_url | stylesheet_tag }}
-  {{ 'velkrova-fix.css' | asset_url | stylesheet_tag }}
-  {{ 'velkrova-brand.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'velkrova-fix.js' | asset_url }}" defer="defer"></script>
+  {{ 'peony.css' | asset_url | stylesheet_tag }}
 
   {%- if template.name == 'product' and product != blank -%}
     {%- assign pv = product.selected_or_first_available_variant -%}
@@ -49,11 +46,11 @@
       "@context": "https://schema.org/",
       "@type": "Organization",
       "name": {{ shop.name | strip | json }},
-      "url": {{ shop.url | json }},
-      "logo": "https://cdn.shopify.com/s/files/1/0748/0429/7797/files/ChatGPT_Image_26_de_jul._de_2026_17_29_30.png?v=1785103280"
+      "url": {{ shop.url | json }}
     }
     </script>
   {%- endif -%}
+  <style>:root{--green:{{ settings.color_primary }};--white:{{ settings.color_background }}}</style>
 </head>
 <body>
 <a class="skip-link" href="#MainContent">Skip to content</a>

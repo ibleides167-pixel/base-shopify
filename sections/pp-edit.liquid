@@ -1,0 +1,38 @@
+<section class="page-width pp-spread">
+  <div class="pp-head"><h2>{{ section.settings.title | escape }}</h2><a class="pp-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
+  <div class="grid products">
+    {% for pick in section.settings.picks %}{% render 'product-card', product: pick %}{% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "The beauty edit",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Destination"
+    },
+    {
+      "type": "product_list",
+      "id": "picks",
+      "label": "Featured products"
+    }
+  ],
+  "presets": [
+    {
+      "name": "The beauty edit"
+    }
+  ]
+}
+{% endschema %}

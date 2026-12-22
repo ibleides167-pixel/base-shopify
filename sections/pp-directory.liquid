@@ -1,0 +1,29 @@
+<section class="page-width pp-spread">
+  <h1 class="section-title">{{ section.settings.title | escape }}</h1>
+  {% paginate collections by 24 %}
+    <div class="grid products">
+      {% for cat in collections %}
+        {% assign cover = cat.image | default: cat.products.first.featured_image %}
+        <a href="{{ cat.url }}"><div class="card-media">{% if cover %}{{ cover | image_url: width: 720 | image_tag: widths: '280,480,720', sizes: '(max-width: 760px) 45vw, 22vw', loading: 'lazy', alt: '' }}{% endif %}</div><h2 class="pp-cat-title">{{ cat.title | escape }}</h2></a>
+      {% endfor %}
+    </div>
+    {% if paginate.pages > 1 %}<div class="pagination">{{ paginate | default_pagination }}</div>{% endif %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{
+  "name": "Collection directory",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection directory"
+    }
+  ]
+}
+{% endschema %}

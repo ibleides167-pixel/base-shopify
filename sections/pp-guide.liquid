@@ -1,0 +1,62 @@
+<section class="pp-spread page-width">
+  <div class="pp-head"><h2>{{ section.settings.title | escape }}</h2><a class="pp-link" href="{{ section.settings.page.url }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
+  <div class="pp-process">
+  {% for block in section.blocks %}
+    <div {{ block.shopify_attributes }}>
+      {% if block.settings.photo %}{{ block.settings.photo | image_url: width: 960 | image_tag: widths: '220,400,700,960', sizes: '(max-width: 760px) 34vw, 30vw', loading: 'lazy', alt: '' }}{% endif %}
+      <div><h3><span>0{{ forloop.index }}</span> {{ block.settings.title | escape }}</h3><p>{{ block.settings.body | escape }}</p></div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Ritual guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "page",
+      "id": "page",
+      "label": "Guide"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Link text"
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photograph"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Instructions"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ritual guide"
+    }
+  ]
+}
+{% endschema %}

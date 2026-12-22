@@ -8,7 +8,7 @@
  * ------------------------------------------------------------
  */
 {
-  "name": "Header group",
+  "name": "Header",
   "type": "header",
   "sections": {
     "announcement": {
@@ -17,35 +17,27 @@
         "m1": {
           "type": "message",
           "settings": {
-            "text": "FREE TRACKED UK DELIVERY - 30-DAY RETURNS",
-            "link": "/collections/all"
-          }
-        },
-        "m2": {
-          "type": "message",
-          "settings": {
-            "text": "SHOP OUR BEST SELLERS",
-            "link": "/collections/best-sellers"
-          }
-        },
-        "m3": {
-          "type": "message",
-          "settings": {
-            "text": "NEW IN - EXPLORE THE FULL BEAUTY TECH RANGE",
-            "link": "/collections/all"
+            "text": "Free UK delivery on eligible orders",
+            "link": "/pages/delivery-returns"
           }
         }
       },
-      "block_order": ["m1", "m2", "m3"],
+      "block_order": [
+        "m1"
+      ],
       "settings": {}
     },
     "header": {
       "type": "header",
       "settings": {
-        "logo_url": "https://cdn.shopify.com/s/files/1/0748/0429/7797/files/ChatGPT_Image_26_de_jul._de_2026_17_29_30.png?v=1785103280",
-        "logo_width": 180
+        "logo": "shopify://shop_images/Logotipo_minimalista_peony_pulse_1-png-webp.webp",
+        "logo_width": 170,
+        "menu": "beauty-main-menu"
       }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

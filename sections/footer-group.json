@@ -8,23 +8,25 @@
  * ------------------------------------------------------------
  */
 {
-  "name": "Footer group",
+  "name": "Footer",
   "type": "footer",
   "sections": {
     "footer": {
       "type": "footer",
       "settings": {
-        "logo_url": "https://cdn.shopify.com/s/files/1/0748/0429/7797/files/ChatGPT_Image_26_de_jul._de_2026_17_29_30.png?v=1785103280"
+        "intro": "Beauty tools for skin, hair and body care at home.",
+        "shop_menu": "beauty-explore-menu",
+        "support": "beauty-support-menu",
+        "legal": "footer"
       }
     },
     "cart_drawer": {
       "type": "cart-drawer",
       "settings": {
-        "progress_enabled": true,
+        "progress_enabled": false,
         "threshold": 80,
-        "reward": "10% off your order",
         "upsell_heading": "Complete your routine",
-        "upsell_collection": "best-sellers"
+        "upsell_collection": "beauty-tech-picks"
       }
     }
   },
