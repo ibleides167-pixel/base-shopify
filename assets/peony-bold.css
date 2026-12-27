@@ -225,3 +225,13 @@ section.newsletter{background:#fff;padding:var(--breath) 0}
  .pp-top a,.pp-top__msg{letter-spacing:0}
 }
 @media(max-width:760px) and (max-height:720px){.pp-campaign picture{max-height:38svh}.pp-campaign .pp-lead{font-size:15px;margin:14px auto 12px}}
+
+/* Top line: always moves, on every device. The pause button stays visible so anyone can stop it. */
+.pp-top .pp-ticker__view{overflow:hidden}
+.pp-top .pp-ticker__set[aria-hidden]{display:flex}
+.pp-ticker.pp-top>button{display:block}
+.pp-top .pp-ticker__track{animation:pp-ticker 30s linear infinite!important}
+@media(max-width:760px){.pp-top .pp-ticker__track{animation-duration:20s!important}}
+.pp-top .pp-ticker__view:focus-within .pp-ticker__track{animation-play-state:running!important}
+.pp-top .pp-ticker__view:has(:focus-visible) .pp-ticker__track,.pp-top.is-paused .pp-ticker__view .pp-ticker__track{animation-play-state:paused!important}
+@media(hover:hover){.pp-top .pp-ticker__view:hover .pp-ticker__track{animation-play-state:paused!important}}
