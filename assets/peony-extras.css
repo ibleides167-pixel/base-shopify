@@ -177,3 +177,9 @@ main:has(>.shopify-section:last-child>.newsletter--photo)~* .pp-wave{background:
  .pp-how__steps ol li{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:center;padding:14px}
  .pp-how__steps ol li:before{width:32px;height:32px;margin:0;font-size:15px}
 }
+
+/* Shop by routine: two links side by side */
+.pp-worlds__head .pp-worlds__links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin:0}
+.pp-worlds__links .pp-link{display:inline-flex;align-items:center;gap:8px;margin:8px 0;padding:4px 0;border-bottom:1px solid currentColor;text-decoration:none}
+main:has(>.shopify-section:last-child>.pp-compare)~* .pp-wave{background:var(--cream)}
+@media(max-width:760px){.pp-head{flex-wrap:nowrap;gap:10px}.pp-head .pp-link{padding:6px 12px;gap:6px}}

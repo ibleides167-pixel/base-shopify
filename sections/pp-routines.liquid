@@ -1,5 +1,5 @@
 <section class="pp-worlds"><div class="page-width">
-  <div class="pp-worlds__head"><h2>{{ section.settings.title | escape }}</h2>{% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}<a class="pp-link" href="{{ section.settings.more }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
+  <div class="pp-worlds__head"><h2>{{ section.settings.title | escape }}</h2>{% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}<p class="pp-worlds__links"><a class="pp-link" href="{{ section.settings.more }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a>{% if section.settings.label_2 != blank and section.settings.more_2 != blank %}<a class="pp-link" href="{{ section.settings.more_2 }}">{{ section.settings.label_2 | escape }} <span aria-hidden="true">→</span></a>{% endif %}</p></div>
   <div class="pp-cats pp-row-m">
   {% for block in section.blocks %}
     {% assign cat = block.settings.category %}
@@ -34,6 +34,16 @@
       "type": "text",
       "id": "label",
       "label": "More label"
+    },
+    {
+      "type": "url",
+      "id": "more_2",
+      "label": "Second link"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Second link label"
     }
   ],
   "max_blocks": 4,
