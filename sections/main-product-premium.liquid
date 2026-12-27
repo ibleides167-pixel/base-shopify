@@ -39,7 +39,7 @@
 .bundle-opt input{position:absolute;opacity:0;width:0;height:0}
 .bundle-row{display:grid;grid-template-columns:22px 1fr auto;gap:13px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s ease,background .15s ease;background:#fff}
 .bundle-row:hover{border-color:var(--green)}
-.bundle-opt input:checked+.bundle-row{border-color:var(--green);background:#f6faf9;box-shadow:inset 0 0 0 1px var(--green)}
+.bundle-opt input:checked+.bundle-row{border-color:var(--green);background:var(--cream);box-shadow:inset 0 0 0 1px var(--green)}
 .bundle-opt input:disabled+.bundle-row{opacity:.45;cursor:not-allowed}
 .bundle-tick{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:inline-block;position:relative}
 .bundle-opt input:checked+.bundle-row .bundle-tick{border-color:var(--green);background:var(--green)}
@@ -68,10 +68,11 @@
 .biw__label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .biw__title{display:block;font-weight:600;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:2px}
 .biw__price{font-size:14px;color:var(--ink)}
-.biw form{margin:0;flex:none}
-.biw__btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer;white-space:nowrap;transition:opacity .2s ease}
+.biw__select{display:block;max-width:100%;margin-top:8px;padding:8px 10px;border:1px solid #ae919e;border-radius:6px;background:#fff;font-size:14px}
+.pdp-app{margin-top:18px}
+.biw__btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none;min-height:44px;transition:opacity .2s ease}
 .biw__btn:hover{opacity:.88}
-@media(max-width:560px){.biw{flex-wrap:wrap}.biw__info{flex:1 1 auto}.biw form{flex:1 1 100%}.biw__btn{width:100%}}
+@media(max-width:560px){.biw{flex-wrap:wrap}.biw__info{flex:1 1 auto}.biw__btn{width:100%}}
 </style>
 
 <section class="product-main">
@@ -82,7 +83,7 @@
 
         <div class="main-image">
           {%- if hero_img != blank -%}
-            <img src="{{ hero_img | image_url: width: 1400 }}" srcset="{{ hero_img | image_url: width: 700 }} 700w, {{ hero_img | image_url: width: 1400 }} 1400w" sizes="(max-width:900px) 100vw, 50vw" alt="{{ product.title | escape }}" width="1400" height="1400" fetchpriority="high" data-product-main-image>
+            <img src="{{ hero_img | image_url: width: 1400 }}" srcset="{{ hero_img | image_url: width: 700 }} 700w, {{ hero_img | image_url: width: 1400 }} 1400w" sizes="(max-width:900px) 100vw, 50vw" alt="{{ hero_img.alt | default: product.title | escape }}" width="1400" height="1400" fetchpriority="high" data-product-main-image>
           {%- else -%}
             <div class="placeholder">Product image</div>
           {%- endif -%}
@@ -98,7 +99,7 @@
 
         <div class="vk-mgallery" data-vk-mgallery>
           {%- for img in product.images limit: media_cap -%}
-            <img src="{{ img | image_url: width: 1200 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 1200 }} 1200w" sizes="(max-width:900px) 100vw, 50vw" width="1200" height="1200" alt="{{ product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" data-img-id="{{ img.id }}"{% if forloop.first %} data-vk-slot="first"{% endif %}>
+            <img src="{{ img | image_url: width: 1200 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 1200 }} 1200w" sizes="(max-width:900px) 100vw, 50vw" width="1200" height="1200" alt="{{ img.alt | default: product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" data-img-id="{{ img.id }}"{% if forloop.first %} data-vk-slot="first"{% endif %}>
           {%- endfor -%}
         </div>
 
@@ -121,6 +122,7 @@
 
       <div class="product-info">
         <h1 class="product-title">{{ product.title | escape }}</h1>
+        {% render 'pp-rating', product: product %}
 
         {%- if promo != blank -%}<p class="vk-promo">{{ promo }}</p>{%- endif -%}
 
@@ -185,7 +187,7 @@
                       {%- if base_unit > 0 and u < base_unit -%}{%- assign pct = base_unit | minus: u | times: 100 | divided_by: base_unit -%}{%- endif -%}
                       <label class="bundle-opt">
                         {%- if pct > 0 and pct == best_pct -%}<span class="bundle-flag">Best value</span>{%- endif -%}
-                        <input type="radio" name="variant-choice" value="{{ variant.id }}" data-price="{{ variant.price | money }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}" data-save="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | money }}{% endif %}" data-img-id="{% if variant.featured_image %}{{ variant.featured_image.id }}{% endif %}" data-img-src="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1400 }}{% endif %}"{% if variant == v %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                        <input type="radio" name="variant-choice" value="{{ variant.id }}" data-cents="{{ variant.price }}" data-price="{{ variant.price | money }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}" data-save="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | money }}{% endif %}" data-img-id="{% if variant.featured_image %}{{ variant.featured_image.id }}{% endif %}" data-img-src="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1400 }}{% endif %}"{% if variant == v %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
                         <span class="bundle-row">
                           <span class="bundle-tick"></span>
                           <span class="bundle-main"><strong>{{ variant.title }}</strong><small>{{ u | money }} each</small></span>
@@ -202,7 +204,7 @@
                 <div class="variant-pills">
                   {%- for variant in product.variants -%}
                     <label class="variant-pill">
-                      <input type="radio" name="variant-choice" value="{{ variant.id }}" data-price="{{ variant.price | money }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}" data-save="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | money }}{% endif %}" data-img-id="{% if variant.featured_image %}{{ variant.featured_image.id }}{% endif %}" data-img-src="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1400 }}{% endif %}"{% if variant == v %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                      <input type="radio" name="variant-choice" value="{{ variant.id }}" data-cents="{{ variant.price }}" data-price="{{ variant.price | money }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}" data-save="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | money }}{% endif %}" data-img-id="{% if variant.featured_image %}{{ variant.featured_image.id }}{% endif %}" data-img-src="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1400 }}{% endif %}"{% if variant == v %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
                       <span>{{ variant.title }}</span>
                     </label>
                   {%- endfor -%}
@@ -210,7 +212,7 @@
               </div>
             {%- endif -%}
           {%- endunless -%}
-          <input type="hidden" name="id" value="{{ v.id }}" data-variant-id>
+          <input type="hidden" name="id" value="{{ v.id }}" data-variant-id data-cents="{{ v.price }}">
           <label for="Quantity" class="variant-label pp-quantity">Quantity</label>
           <div class="qty-stepper">
             <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
@@ -228,34 +230,46 @@
           <a class="pdp-trust__item" href="/pages/delivery-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-2 8.5-6 8.5-11.5V5L12 2.5 3.5 5v4.5C3.5 15 7 19 12 21z"/><path d="M8.6 11.4l2.3 2.3 4.5-5"/></svg><span>{{ section.settings.trust_1 | default: 'Delivery & returns' }}</span></a>
           <a class="pdp-trust__item" href="/pages/warranty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.4 3.2 5.4 4.2 7.5 4.2 0 7.4-3.3 11.6-7.5 14.3C7.8 18.8 4.5 14.6 4.5 7.2 6.6 7.2 9.6 6.2 12 3z"/></svg><span>{{ section.settings.trust_2 | default: 'Warranty & support' }}</span></a>
         </div>
-        {%- if section.settings.show_buy_with -%}
-          {%- assign biw = blank -%}
-          {%- assign biw_src = collections['beauty-tech-picks'] -%}
-          {%- if biw_src == blank or biw_src.products_count < 2 -%}{%- assign biw_src = product.collections.first -%}{%- endif -%}
-          {%- for p in biw_src.products -%}
+        {%- if section.settings.show_buy_with and product.available -%}
+          {%- assign biw = nil -%}
+          {%- assign pairs = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value -%}
+          {%- for p in pairs -%}
             {%- if p.id != product.id and p.available -%}{%- assign biw = p -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
-          {%- if biw != blank -%}
-            <div class="biw">
+          {%- if biw == nil -%}
+            {%- assign biw_src = collections['beauty-tech-picks'] -%}
+            {%- if biw_src == blank or biw_src.products_count < 2 -%}{%- assign biw_src = product.collections.first -%}{%- endif -%}
+            {%- for p in biw_src.products -%}
+              {%- if p.id != product.id and p.available -%}{%- assign biw = p -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- if biw != nil -%}
+            {%- assign biw_v = biw.selected_or_first_available_variant -%}
+            <div class="biw" data-pair>
               <a class="biw__media" href="{{ biw.url }}">{%- if biw.featured_image != blank -%}<img src="{{ biw.featured_image | image_url: width: 200 }}" alt="{{ biw.title | escape }}" width="200" height="200" loading="lazy">{%- endif -%}</a>
               <div class="biw__info">
                 <span class="biw__label">Buy it with</span>
-                <a class="biw__title" href="{{ biw.url }}">{{ biw.title }}</a>
-                <span class="biw__price">{{ biw.price | money }}</span>
+                <a class="biw__title" href="{{ biw.url }}">{{ biw.title | escape }}</a>
+                <span class="biw__price">{{ biw_v.price | money }}</span>
+                {%- unless biw.has_only_default_variant -%}
+                  <select class="biw__select" data-pair-variant aria-label="Option for {{ biw.title | escape }}">
+                    {%- for bv in biw.variants -%}{%- if bv.available -%}<option value="{{ bv.id }}" data-cents="{{ bv.price }}"{% if bv.id == biw_v.id %} selected{% endif %}>{{ bv.title | escape }}</option>{%- endif -%}{%- endfor -%}
+                  </select>
+                {%- endunless -%}
               </div>
-              {% if biw.variants.size > 1 %}<a class="biw__btn" href="{{ biw.url }}">Options</a>{% else %}
-              {%- form 'product', biw -%}
-                <input type="hidden" name="id" value="{{ biw.selected_or_first_available_variant.id }}">
-                <button class="biw__btn" type="submit">Quick add</button>
-              {%- endform -%}{% endif %}
+              <button class="biw__btn" type="button" data-pair-add data-id="{{ biw_v.id }}" data-cents="{{ biw_v.price }}">Add both <span data-pair-total>&middot; {{ v.price | plus: biw_v.price | money }}</span></button>
             </div>
           {%- endif -%}
         {%- endif -%}
 
+        {%- for block in section.blocks -%}
+          <div class="pdp-app">{%- render block -%}</div>
+        {%- endfor -%}
+
         <div class="pdp-accordion">
           <div class="vk-acc">
             {%- if product.description != blank -%}
-              <details class="vk-acc__item">
+              <details class="vk-acc__item" open>
                 <summary><span>Description</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
                 <div class="vk-acc__body description-content">{{ product.description }}</div>
               </details>
@@ -297,6 +311,26 @@
 
   var slideDefault = firstSlide ? { src: firstSlide.src, srcset: firstSlide.srcset } : null;
 
+  /* Buy it with: one button adds both products. The total is the plain sum. */
+  var pairBtn = document.querySelector('[data-pair-add]');
+  var pairSel = document.querySelector('[data-pair-variant]');
+  function pairOpt(){ return pairSel ? pairSel.options[pairSel.selectedIndex] : null; }
+  function updatePair(){
+    if (!pairBtn || !window.PeonyCart) return;
+    var o = pairOpt();
+    var cents = Number(o ? o.dataset.cents : pairBtn.dataset.cents);
+    var price = pairBtn.parentNode.querySelector('.biw__price');
+    if (price) price.textContent = PeonyCart.money(cents);
+    pairBtn.querySelector('[data-pair-total]').textContent = '· ' + PeonyCart.money(cents + Number(idField.dataset.cents));
+  }
+  if (pairSel) pairSel.addEventListener('change', updatePair);
+  if (pairBtn) pairBtn.addEventListener('click', function () {
+    if (!window.PeonyCart) return;
+    var o = pairOpt();
+    pairBtn.disabled = true;
+    PeonyCart.addMany([idField.value, o ? o.value : pairBtn.dataset.id]).then(function () { pairBtn.disabled = false; });
+  });
+
   function setMain(src){
     if (!mainImg || !src) return;
     mainImg.removeAttribute('srcset');
@@ -331,7 +365,14 @@
 
   Array.prototype.forEach.call(choices, function (input) {
     input.addEventListener('change', function () {
-      if (idField) idField.value = input.value;
+      if (idField) { idField.value = input.value; idField.dataset.cents = input.dataset.cents; }
+      updatePair();
+      /* Keep the chosen option in the address, so a shared link opens on it. */
+      if (window.history.replaceState) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('variant', input.value);
+        window.history.replaceState({}, '', url);
+      }
       if (priceEl) priceEl.textContent = input.dataset.price || '';
       if (stickyPrice) stickyPrice.textContent = input.dataset.price || '';
       if (cmp) { cmp.textContent = input.dataset.compare || ''; cmp.hidden = !input.dataset.compare; }
@@ -416,4 +457,4 @@
   }
 })();
 </script>
-{% schema %}{"name":"Main product premium","settings":[{"type":"range","id":"media_limit","label":"Images to show","min":3,"max":10,"step":1,"default":5},{"type":"header","content":"Trust badges"},{"type":"text","id":"trust_1","label":"Trust badge 1","default":"Delivery & returns"},{"type":"text","id":"trust_2","label":"Trust badge 2","default":"Warranty & support"},{"type":"header","content":"Upsell"},{"type":"checkbox","id":"show_buy_with","label":"Show \"Buy it with\" card","default":true}]}{% endschema %}
+{% schema %}{"name":"Main product premium","settings":[{"type":"range","id":"media_limit","label":"Images to show","min":3,"max":10,"step":1,"default":5},{"type":"header","content":"Trust badges"},{"type":"text","id":"trust_1","label":"Trust badge 1","default":"Delivery & returns"},{"type":"text","id":"trust_2","label":"Trust badge 2","default":"Warranty & support"},{"type":"header","content":"Upsell"},{"type":"checkbox","id":"show_buy_with","label":"Show \"Buy it with\" card","default":true}],"blocks":[{"type":"@app"}]}{% endschema %}

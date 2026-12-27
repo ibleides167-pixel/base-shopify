@@ -183,12 +183,75 @@
         "button_label": "Sign up",
         "success": "Thank you for joining."
       }
+    },
+    "promise": {
+      "type": "pp-promise",
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "UK delivery",
+            "text": "Times and costs, before you order",
+            "link": "/pages/delivery-returns"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "How to send something back",
+            "link": "/pages/delivery-returns"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Warranty",
+            "text": "Check the cover for your device",
+            "link": "/pages/warranty"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Ask us",
+            "text": "Help choosing the right device",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "set": {
+      "type": "pp-set",
+      "settings": {
+        "label": "One order, one routine",
+        "title": "Build your set",
+        "text": "Pick the devices you want for your evening and add them together.",
+        "picks": [
+          "rechargeable-led-face-mask",
+          "hot-cold-ems-facial-massager",
+          "3-in-1-heated-round-styling-brush"
+        ]
+      }
     }
   },
   "order": [
     "hero",
+    "promise",
     "edit",
     "category",
+    "set",
     "guide",
     "faq",
     "newsletter"

@@ -1,8 +1,8 @@
 {%- assign upsell = section.settings.upsell_collection -%}
 <style>
-.cd-overlay{position:fixed;inset:0;background:rgba(15,48,45,.42);z-index:60;opacity:0;transition:opacity .3s ease}
+.cd-overlay{position:fixed;inset:0;background:rgba(44,25,35,.45);z-index:60;opacity:0;transition:opacity .3s ease}
 .cd-overlay.is-on{opacity:1}
-.cd{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:61;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .34s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 40px rgba(15,48,45,.12)}
+.cd{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:61;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .34s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 40px rgba(44,25,35,.12)}
 .cd.is-open{transform:none}
 body.cd-lock{overflow:hidden}
 .cd-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line);flex:none}
@@ -27,7 +27,7 @@ body.cd-lock{overflow:hidden}
 .cd-remove:hover{background:#fdecea}
 .cd-remove:hover svg{stroke:#a5281a}
 .cd-empty{text-align:center;padding:56px 10px;color:var(--muted)}
-.cd-upsell{border-top:1px solid var(--line);padding:18px 22px;flex:none;max-height:38vh;overflow-y:auto}
+.cd-upsell{border-top:1px solid var(--line);padding:18px 22px;flex:none;max-height:min(38vh,232px);overflow-y:auto}
 .cd-upsell h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
 .cd-up{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px}
 .cd-up-img{width:56px;aspect-ratio:1/1;border-radius:7px;overflow:hidden;background:#fff}
@@ -40,10 +40,16 @@ body.cd-lock{overflow:hidden}
 .cd-sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font-size:15px}
 .cd-sub strong{font-size:19px}
 .cd-checkout{width:100%}
-.cd-note{text-align:center;font-size:11px;color:var(--muted);margin:10px 0 0}
+.cd-note{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0}
+.cd-note a{text-decoration:underline;text-underline-offset:3px}
+.cd-item-price s{font-weight:400;color:var(--muted);margin-right:6px}
+.cd-error{margin:0;padding:12px 22px;background:#fdecea;color:#8c1d12;font-size:13px;flex:none}
+.cd-discount{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.cd-qty button:disabled{opacity:.4}
+@media(max-height:760px){.cd-upsell{max-height:26vh}.cd-items{min-height:130px}}
 </style>
 <div class="cd-overlay" data-cart-overlay hidden></div>
-<aside class="cd" data-cart-drawer aria-hidden="true" aria-label="Shopping cart"
+<aside class="cd" data-cart-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-label="Shopping cart"
   data-threshold="{{ section.settings.threshold | times: 100 }}"
   data-reward="{{ section.settings.reward | escape }}"
   data-progress="{% if section.settings.progress_enabled %}1{% else %}0{% endif %}">
@@ -51,6 +57,7 @@ body.cd-lock{overflow:hidden}
     <h2>Your cart (<span data-cd-count>0</span>)</h2>
     <button class="cd-close" type="button" data-cart-close aria-label="Close cart">&times;</button>
   </div>
+  <p class="cd-error" role="alert" data-cd-error hidden></p>
   <div class="cd-progress" data-cd-progress hidden>
     <p data-cd-progress-text></p>
     <div class="cd-bar"><span data-cd-bar></span></div>
@@ -59,7 +66,7 @@ body.cd-lock{overflow:hidden}
   {%- if upsell != blank -%}
     <div class="cd-upsell">
       <h3>{{ section.settings.upsell_heading }}</h3>
-      {%- for p in upsell.products limit: 6 -%}
+      {%- for p in upsell.products limit: 4 -%}
         {%- assign uv = p.selected_or_first_available_variant -%}
         {%- if uv.available -%}
           <div class="cd-up" data-up-id="{{ uv.id }}">
@@ -71,11 +78,12 @@ body.cd-lock{overflow:hidden}
       {%- endfor -%}
     </div>
   {%- endif -%}
-  <div class="cd-foot">
-    <div class="cd-sub"><span>Subtotal</span><strong data-cd-subtotal>&pound;0.00</strong></div>
-    <a class="btn cd-checkout" href="{{ routes.root_url }}checkout">Checkout securely</a>
-    <p class="cd-note">Taxes and shipping calculated at checkout</p>
-  </div>
+  <form class="cd-foot" action="{{ routes.cart_url }}" method="post" data-cd-foot{% if cart.item_count == 0 %} hidden{% endif %}>
+    <div data-cd-discounts></div>
+    <div class="cd-sub"><span>Subtotal</span><strong data-cd-subtotal>{{ cart.total_price | money }}</strong></div>
+    <button class="btn cd-checkout" type="submit" name="checkout">Checkout securely</button>
+    <p class="cd-note">Delivery calculated at checkout. <a href="/pages/delivery-returns">Delivery &amp; returns</a></p>
+  </form>
 </aside>
 <script>
 (function(){
@@ -96,14 +104,19 @@ body.cd-lock{overflow:hidden}
   function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 
   var opener;
-  function open(){opener=document.activeElement;drawer.classList.add('is-open');overlay.hidden=false;requestAnimationFrame(function(){overlay.classList.add('is-on')});drawer.setAttribute('aria-hidden','false');document.body.classList.add('cd-lock');drawer.querySelector('[data-cart-close]').focus()}
+  var errEl=drawer.querySelector('[data-cd-error]');
+  var root={{ routes.root_url | append: '/' | replace: '//', '/' | json }};
+  function showError(m){errEl.textContent=m||'Something went wrong. Please try again.';errEl.hidden=false}
+  function open(){if(!drawer.classList.contains('is-open'))opener=document.activeElement;drawer.classList.add('is-open');overlay.hidden=false;requestAnimationFrame(function(){overlay.classList.add('is-on')});drawer.setAttribute('aria-hidden','false');document.body.classList.add('cd-lock');drawer.querySelector('[data-cart-close]').focus()}
   function close(){drawer.classList.remove('is-open');overlay.classList.remove('is-on');drawer.setAttribute('aria-hidden','true');document.body.classList.remove('cd-lock');if(opener)opener.focus();setTimeout(function(){if(!drawer.classList.contains('is-open'))overlay.hidden=true},320)}
 
   var TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2a1.2 1.2 0 0 1 1.2-1.2h2.6a1.2 1.2 0 0 1 1.2 1.2V7"/><path d="M6.4 7l.9 12.1a1.3 1.3 0 0 0 1.3 1.2h6.8a1.3 1.3 0 0 0 1.3-1.2L17.6 7"/><path d="M10.3 11v5.6M13.7 11v5.6"/></svg>';
 
   function render(cart){
     countEl.textContent=cart.item_count;
-    subEl.textContent=money(cart.items_subtotal_price);
+    subEl.textContent=money(cart.total_price);
+    drawer.querySelector('[data-cd-foot]').hidden=!cart.items.length;
+    drawer.querySelector('[data-cd-discounts]').innerHTML=(cart.cart_level_discount_applications||[]).map(function(d){return '<div class="cd-discount"><span>'+esc(d.title)+'</span><span>\u2212'+money(d.total_allocated_amount)+'</span></div>'}).join('');
     document.querySelectorAll('.cart-count').forEach(function(b){b.textContent=cart.item_count;b.style.display=cart.item_count?'':'none'});
     if(!cart.items.length){
       itemsEl.innerHTML='<div class="cd-empty">Your cart is empty.<br><a class="pp-link" href="{{ routes.all_products_collection_url }}">Shop all</a></div>';
@@ -113,8 +126,8 @@ body.cd-lock{overflow:hidden}
         var img=it.image?'<img src="'+it.image.replace(/(\.[a-z]+)(\?|$)/i,'_160x$1$2')+'" alt="">':'';
         return '<div class="cd-item" data-line="'+(i+1)+'">'+
           '<div class="cd-item-img">'+img+'</div>'+
-          '<div><span class="cd-item-title">'+esc(it.product_title)+'</span>'+opt+
-          '<span class="cd-item-price">'+money(it.final_line_price)+'</span>'+
+          '<div><a class="cd-item-title" href="'+esc(it.url)+'">'+esc(it.product_title)+'</a>'+opt+
+          '<span class="cd-item-price">'+(it.original_line_price>it.final_line_price?'<s>'+money(it.original_line_price)+'</s>':'')+money(it.final_line_price)+'</span>'+
           '<div class="cd-qty"><button type="button" data-step="-1" aria-label="Decrease">&minus;</button><span>'+it.quantity+'</span><button type="button" data-step="1" aria-label="Increase">+</button></div></div>'+
           '<button class="cd-remove" type="button" data-remove aria-label="Remove '+esc(it.product_title)+'">'+TRASH+'</button>'+
         '</div>';
@@ -124,7 +137,7 @@ body.cd-lock{overflow:hidden}
       progEl.hidden=false;
       var left=threshold-cart.items_subtotal_price;
       var pct=Math.min(100,Math.round(cart.items_subtotal_price/threshold*100));
-      progText.innerHTML= left>0 ? 'Spend <strong>'+money(left)+'</strong> more to unlock '+esc(reward) : '\uD83C\uDF89 You have unlocked '+esc(reward);
+      progText.innerHTML= left>0 ? 'Spend <strong>'+money(left)+'</strong> more to unlock '+esc(reward) : 'You have unlocked '+esc(reward);
       progBar.style.width=pct+'%';
     }
     var ids=cart.items.map(function(i){return String(i.variant_id)});
@@ -133,9 +146,19 @@ body.cd-lock{overflow:hidden}
     });
   }
 
-  function load(){return fetch(window.Shopify&&Shopify.routes?Shopify.routes.root+'cart.js':'/cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(render).catch(function(){})}
-  function change(line,qty){return fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({line:line,quantity:qty})}).then(function(r){return r.json()}).then(render)}
-  function add(id,qty){return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:Number(id),quantity:qty||1}]})}).then(function(r){if(!r.ok)throw new Error('Unavailable');return r.json()}).then(load)}
+  function load(){return fetch(root+'cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(render).catch(function(){})}
+  /* Shopify answers with an error (not a cart) when stock runs out: say so instead of breaking. */
+  function reply(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.description||d.message||'');return d})}
+  function change(line,qty){
+    errEl.hidden=true;
+    itemsEl.querySelectorAll('button').forEach(function(b){b.disabled=true});
+    return fetch(root+'cart/change.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({line:line,quantity:qty})})
+      .then(reply).then(render).catch(function(e){showError(e.message);return load()})
+      .then(function(){if(drawer.classList.contains('is-open')&&!drawer.contains(document.activeElement))drawer.querySelector('[data-cart-close]').focus()});
+  }
+  function add(id,qty){return fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:Number(id),quantity:qty||1}]})}).then(reply).then(load)}
+  /* Lets other sections add several products in one step. */
+  window.PeonyCart={money:money,addMany:function(ids){errEl.hidden=true;return fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:ids.map(function(id){return {id:Number(id),quantity:1}})})}).then(reply).then(load).then(open).catch(function(e){showError(e.message);load();open()})}};
 
   itemsEl.addEventListener('click',function(e){
     var row=e.target.closest('[data-line]'); if(!row) return;
@@ -158,7 +181,15 @@ body.cd-lock{overflow:hidden}
     if(e.target.closest('[data-cart-open]')){e.preventDefault();open();load()}
     if(e.target.closest('[data-cart-close]')||e.target.closest('[data-cart-overlay]')) close();
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('is-open'))close()});
+  document.addEventListener('keydown',function(e){
+    if(!drawer.classList.contains('is-open')) return;
+    if(e.key==='Escape'){close();return}
+    if(e.key!=='Tab') return;
+    var f=Array.prototype.filter.call(drawer.querySelectorAll('a[href],button:not([disabled])'),function(x){return x.offsetParent});
+    if(!f.length) return;
+    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}
+    else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}
+  });
 
   /* Keep the button's inner markup (icon + live price) intact after adding. */
   document.addEventListener('submit',function(e){
@@ -167,11 +198,12 @@ body.cd-lock{overflow:hidden}
     e.preventDefault();
     var btn=f.querySelector('button[type=submit]'); var label=btn?btn.innerHTML:'';
     if(btn){btn.disabled=true;btn.textContent='Adding...'}
-    fetch('/cart/add.js',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-      .then(function(r){if(!r.ok) throw new Error('add failed');return r.json()})
+    errEl.hidden=true;
+    fetch(root+'cart/add.js',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+      .then(reply)
       .then(function(){return load()})
       .then(function(){open()})
-      .catch(function(){f.submit()})
+      .catch(function(err){showError(err.message);load();open()})
       .finally(function(){if(btn){btn.disabled=false;btn.innerHTML=label}});
   });
 

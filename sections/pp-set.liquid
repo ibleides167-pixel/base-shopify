@@ -1,0 +1,84 @@
+{%- comment -%}
+  Build your set: tick the devices, see the plain total, add them together.
+  No discount is implied. If you create one in Discounts, it applies in the cart.
+{%- endcomment -%}
+{%- liquid
+  assign ready = 0
+  assign sum = 0
+  for p in section.settings.picks
+    if p.available
+      assign ready = ready | plus: 1
+      assign sum = sum | plus: p.selected_or_first_available_variant.price
+    endif
+  endfor
+-%}
+{%- if ready > 1 -%}
+<section class="pp-set"><div class="page-width pp-set__grid">
+  <div class="pp-set__copy">
+    {% if section.settings.label != blank %}<p class="pp-label">{{ section.settings.label | escape }}</p>{% endif %}
+    <h2 class="section-title">{{ section.settings.title | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+  </div>
+  <div class="pp-set__box" data-set>
+    {%- for p in section.settings.picks -%}
+      {%- if p.available -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        <div class="pp-set__item">
+          <input type="checkbox" checked id="set-{{ section.id }}-{{ p.id }}" data-set-check>
+          <label for="set-{{ section.id }}-{{ p.id }}">
+            {%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 }}{%- endif -%}
+            <span>{{ p.title | escape }}</span>
+          </label>
+          {%- unless p.has_only_default_variant -%}
+            <select data-set-variant aria-label="Option for {{ p.title | escape }}">
+              {%- for o in p.variants -%}{%- if o.available -%}<option value="{{ o.id }}" data-cents="{{ o.price }}"{% if o.id == v.id %} selected{% endif %}>{{ o.title | escape }}</option>{%- endif -%}{%- endfor -%}
+            </select>
+          {%- endunless -%}
+          <strong data-set-price data-id="{{ v.id }}" data-cents="{{ v.price }}">{{ v.price | money }}</strong>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    <div class="pp-set__foot">
+      <p>Total <strong data-set-total aria-live="polite">{{ sum | money }}</strong></p>
+      <button class="btn" type="button" data-set-add>Add <span data-set-count>{{ ready }}</span> to cart</button>
+    </div>
+  </div>
+</div></section>
+<script>
+(function(){
+  var box=document.currentScript.previousElementSibling.querySelector('[data-set]');
+  var btn=box.querySelector('[data-set-add]');
+  function chosen(){
+    return Array.prototype.filter.call(box.querySelectorAll('.pp-set__item'),function(r){return r.querySelector('[data-set-check]').checked}).map(function(r){
+      var s=r.querySelector('[data-set-variant]'),p=r.querySelector('[data-set-price]'),o=s&&s.options[s.selectedIndex];
+      return {id:o?o.value:p.dataset.id,cents:Number(o?o.dataset.cents:p.dataset.cents)};
+    });
+  }
+  box.addEventListener('change',function(e){
+    if(!window.PeonyCart) return;
+    if(e.target.matches('[data-set-variant]')){var o=e.target.options[e.target.selectedIndex];e.target.parentNode.querySelector('[data-set-price]').textContent=PeonyCart.money(Number(o.dataset.cents))}
+    var c=chosen();
+    box.querySelector('[data-set-total]').textContent=PeonyCart.money(c.reduce(function(a,x){return a+x.cents},0));
+    box.querySelector('[data-set-count]').textContent=c.length;
+    btn.disabled=!c.length;
+  });
+  btn.addEventListener('click',function(){
+    if(!window.PeonyCart) return;
+    btn.disabled=true;
+    PeonyCart.addMany(chosen().map(function(x){return x.id})).then(function(){btn.disabled=false});
+  });
+})();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Build your set",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Build your set" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "product_list", "id": "picks", "label": "Products (2 to 4)", "limit": 4 }
+  ],
+  "presets": [{ "name": "Build your set" }]
+}
+{% endschema %}

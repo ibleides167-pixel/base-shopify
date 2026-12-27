@@ -8,6 +8,7 @@
       <h1>{{ s.heading | escape }}<em>{{ section.settings.accent | escape }}</em></h1>
       <p class="pp-lead">{{ s.text | escape }}</p>
       <a class="btn" href="{{ pick.url | default: s.button_link }}">{{ s.button_label | escape }} <span aria-hidden="true">→</span></a>
+      {% if pick.available and section.settings.show_price %}<p class="pp-price">{% if pick.price_varies %}From {% endif %}<strong>{{ pick.price | money }}</strong></p>{% endif %}
     </div>
     <picture>
       {% if s.image_mobile != blank %}<source media="(max-width: 760px)" srcset="{{ s.image_mobile | image_url: width: 850 }}">{% endif %}
@@ -102,6 +103,12 @@
       "type": "product",
       "id": "featured",
       "label": "Featured product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Show the featured product's price",
+      "default": true
     }
   ],
   "blocks": [

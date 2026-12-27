@@ -1,0 +1,12 @@
+{%- comment -%}
+  Real review score only. Reads the standard reviews metafields that review
+  apps fill in; prints nothing when a product has no reviews.
+{%- endcomment -%}
+{%- assign score = product.metafields.reviews.rating.value -%}
+{%- assign total = product.metafields.reviews.rating_count.value | default: 0 -%}
+{%- if score != blank and total > 0 -%}
+  <span class="pp-rating" role="img" aria-label="Rated {{ score.rating }} out of {{ score.scale_max }} from {{ total }} reviews">
+    <span class="pp-rating__stars" style="--score:{{ score.rating | times: 100.0 | divided_by: score.scale_max }}%" aria-hidden="true">★★★★★</span>
+    <span aria-hidden="true">{{ score.rating }} ({{ total }})</span>
+  </span>
+{%- endif -%}

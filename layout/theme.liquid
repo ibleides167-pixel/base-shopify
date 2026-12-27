@@ -5,6 +5,7 @@
   <link rel="canonical" href="{{ canonical_url }}">
   <title>{{ page_title | escape }}{% unless page_title contains shop.name %} - {{ shop.name | strip }}{% endunless %}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {% render 'pp-meta' %}
   {%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +14,7 @@
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   {{ 'velkrova-refine.css' | asset_url | stylesheet_tag }}
   {{ 'peony.css' | asset_url | stylesheet_tag }}
+  {{ 'peony-shop.css' | asset_url | stylesheet_tag }}
 
   {%- if template.name == 'product' and product != blank -%}
     {%- assign pv = product.selected_or_first_available_variant -%}
@@ -26,13 +28,15 @@
       "description": {{ product.description | strip_html | truncate: 400 | json }},
       {% if product.featured_image %}"image": [{{ img | json }}],{% endif %}
       {% if pv.sku != blank %}"sku": {{ pv.sku | json }},{% endif %}
+      {% assign score = product.metafields.reviews.rating.value %}{% assign total = product.metafields.reviews.rating_count.value | default: 0 %}
+      {% if score != blank and total > 0 %}"aggregateRating": { "@type": "AggregateRating", "ratingValue": {{ score.rating }}, "bestRating": {{ score.scale_max }}, "ratingCount": {{ total }} },{% endif %}
       "brand": { "@type": "Brand", "name": {{ shop.name | strip | json }} },
       "offers": {
         "@type": "Offer",
         "url": {{ shop.url | append: product.url | json }},
         "priceCurrency": {{ cart.currency.iso_code | json }},
         "price": "{{ pv.price | divided_by: 100.0 }}",
-        "availability": "https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}",
+        "availability": "https://schema.org/{% if pv.available %}InStock{% else %}OutOfStock{% endif %}",
         "itemCondition": "https://schema.org/NewCondition",
         "seller": { "@type": "Organization", "name": {{ shop.name | strip | json }} }
       }

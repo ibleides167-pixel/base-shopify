@@ -115,6 +115,7 @@
           </label>
           <button class="vk-search__close" type="button" data-search-close>Close</button>
         </form>
+        <div class="pp-suggest" data-suggest aria-live="polite" hidden></div>
       </div>
     </div>
   </div>
@@ -152,6 +153,33 @@
     toggle.classList.remove('is-active');
     toggle.setAttribute('aria-expanded','false');
   }
+
+  /* Suggestions while typing. Pressing Enter still opens the full results page. */
+  var box = panel.querySelector('[data-suggest]');
+  var timer, last = '';
+  var money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: {{ cart.currency.iso_code | json }} });
+  function suggest(q){
+    last = q;
+    if (q.length < 2) { box.hidden = true; box.textContent = ''; return; }
+    fetch({{ routes.predictive_search_url | json }} + '.json?q=' + encodeURIComponent(q) + '&resources[type]=product&resources[limit]=4')
+      .then(function(r){ if (!r.ok) throw new Error(); return r.json(); })
+      .then(function(d){
+        if (q !== last) return;
+        var list = d.resources.results.products || [];
+        box.textContent = '';
+        list.forEach(function(p){
+          var a = document.createElement('a'); a.href = p.url;
+          if (p.image) { var i = document.createElement('img'); i.src = p.image + (p.image.indexOf('?') > -1 ? '&' : '?') + 'width=120'; i.alt = ''; i.width = 56; i.height = 56; a.appendChild(i); }
+          var t = document.createElement('span'); t.textContent = p.title; a.appendChild(t);
+          var s = document.createElement('strong'); s.textContent = money.format(p.price); a.appendChild(s);
+          box.appendChild(a);
+        });
+        if (!list.length) box.textContent = 'No products found for "' + q + '".';
+        box.hidden = false;
+      })
+      .catch(function(){ box.hidden = true; });
+  }
+  input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(function(){ suggest(input.value.trim()); }, 220); });
 
   toggle.addEventListener('click', function(){
     if (panel.classList.contains('is-open')) { close(); } else { open(); }
