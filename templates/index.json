@@ -29,14 +29,14 @@
         "b0": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/peony-led-evening-desktop.jpg",
-            "alt": "A woman resting on a sofa with her eyes closed, wearing the white Rechargeable LED Face Mask",
+            "image": "shopify://shop_images/peony-led-bathroom-desktop.jpg",
+            "alt": "A smiling woman in a white robe holding the white Rechargeable LED Face Mask in a pink bathroom",
             "eyebrow": "Rechargeable LED face mask",
             "heading": "Your evening,",
             "text": "Seven light colours. A cordless, hands-free mask for your evening skincare routine.",
             "button_label": "Discover the mask",
             "button_link": "/products/rechargeable-led-face-mask",
-            "image_mobile": "shopify://shop_images/peony-led-evening-mobile.jpg"
+            "image_mobile": "shopify://shop_images/peony-led-bathroom-mobile.jpg"
           }
         }
       },
@@ -268,7 +268,7 @@
     "welcome": {
       "type": "pp-welcome",
       "settings": {
-        "image": "shopify://shop_images/peony-led-mask-home-hero-jpg-webp.webp",
+        "image": "shopify://shop_images/peony-led-evening-mobile.jpg",
         "title": "Welcome to Peony & Pulse",
         "text": "<p>Good beauty technology should make your routine feel simpler, not more complicated.</p><p><strong>Tools for skin, hair and body, at home and in your own time.</strong></p>",
         "label": "Our story",
