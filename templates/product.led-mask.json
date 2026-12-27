@@ -13,10 +13,13 @@
       "type": "main-product-premium",
       "settings": {
         "media_limit": 8,
-        "trust_1": "Delivery & returns",
+        "trust_1": "14-day returns",
         "trust_2": "Warranty & support",
         "show_buy_with": true,
-        "delivery_note": "Free UK delivery, arrives in 7 to 15 working days"
+        "delivery_note": "Arrives in 7 to 15 working days",
+        "delivery_title": "Free UK delivery",
+        "trust_note_1": "How to send it back",
+        "trust_note_2": "12 months on main devices"
       }
     },
     "recommendations": {

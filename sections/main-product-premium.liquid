@@ -226,13 +226,13 @@
           <div class="payment-row product-payments">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endfor -%}</div>
         {%- endif -%}
 
-        {%- if section.settings.delivery_note != blank and product.available -%}
-          <p class="pdp-delivery">{% render 'icon', name: 'truck' %}<span>{{ section.settings.delivery_note | escape }}</span></p>
-        {%- endif -%}
-        <div class="pdp-trust">
-          <a class="pdp-trust__item" href="/pages/delivery-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-2 8.5-6 8.5-11.5V5L12 2.5 3.5 5v4.5C3.5 15 7 19 12 21z"/><path d="M8.6 11.4l2.3 2.3 4.5-5"/></svg><span>{{ section.settings.trust_1 | default: 'Delivery & returns' }}</span></a>
-          <a class="pdp-trust__item" href="/pages/warranty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.4 3.2 5.4 4.2 7.5 4.2 0 7.4-3.3 11.6-7.5 14.3C7.8 18.8 4.5 14.6 4.5 7.2 6.6 7.2 9.6 6.2 12 3z"/></svg><span>{{ section.settings.trust_2 | default: 'Warranty & support' }}</span></a>
-        </div>
+        <ul class="pdp-info">
+          {%- if section.settings.delivery_note != blank and product.available -%}
+          <li class="pdp-info__main"><div class="pdp-info__item"><i>{% render 'icon', name: 'truck' %}</i><span><strong>{{ section.settings.delivery_title | default: 'UK delivery' | escape }}</strong>{{ section.settings.delivery_note | escape }}</span></div></li>
+          {%- endif -%}
+          <li><a class="pdp-info__item" href="/pages/delivery-returns"><i>{% render 'icon', name: 'return' %}</i><span><strong>{{ section.settings.trust_1 | default: 'Delivery & returns' | escape }}</strong>{{ section.settings.trust_note_1 | escape }}</span><b aria-hidden="true">›</b></a></li>
+          <li><a class="pdp-info__item" href="/pages/warranty"><i>{% render 'icon', name: 'shield' %}</i><span><strong>{{ section.settings.trust_2 | default: 'Warranty & support' | escape }}</strong>{{ section.settings.trust_note_2 | escape }}</span><b aria-hidden="true">›</b></a></li>
+        </ul>
         <button class="pdp-save" type="button" data-wish data-handle="{{ product.handle | escape }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.7A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8 3.1c0 6-8 10.7-8 10.7z"/></svg><span>Save for later</span></button>
         {%- if section.settings.show_buy_with and product.available -%}
           {%- assign biw = nil -%}
@@ -461,4 +461,4 @@
   }
 })();
 </script>
-{% schema %}{"name":"Main product premium","settings":[{"type":"range","id":"media_limit","label":"Images to show","min":3,"max":10,"step":1,"default":5},{"type":"header","content":"Delivery"},{"type":"text","id":"delivery_note","label":"Delivery time","info":"Example: Free UK delivery, arrives in X to Y working days. Hidden while empty. Only state a time you can meet."},{"type":"header","content":"Trust badges"},{"type":"text","id":"trust_1","label":"Trust badge 1","default":"Delivery & returns"},{"type":"text","id":"trust_2","label":"Trust badge 2","default":"Warranty & support"},{"type":"header","content":"Upsell"},{"type":"checkbox","id":"show_buy_with","label":"Show \"Buy it with\" card","default":true}],"blocks":[{"type":"@app"}]}{% endschema %}
+{% schema %}{"name":"Main product premium","settings":[{"type":"range","id":"media_limit","label":"Images to show","min":3,"max":10,"step":1,"default":5},{"type":"header","content":"Delivery"},{"type":"text","id":"delivery_title","label":"Delivery heading"},{"type":"text","id":"delivery_note","label":"Delivery time","info":"Example: Arrives in X to Y working days. Hidden while empty. Only state a time you can meet."},{"type":"header","content":"Returns and warranty"},{"type":"text","id":"trust_1","label":"Returns heading","default":"Delivery & returns"},{"type":"text","id":"trust_note_1","label":"Returns text"},{"type":"text","id":"trust_2","label":"Warranty heading","default":"Warranty & support"},{"type":"text","id":"trust_note_2","label":"Warranty text"},{"type":"header","content":"Upsell"},{"type":"checkbox","id":"show_buy_with","label":"Show \"Buy it with\" card","default":true}],"blocks":[{"type":"@app"}]}{% endschema %}

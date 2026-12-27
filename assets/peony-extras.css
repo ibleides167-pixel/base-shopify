@@ -183,3 +183,27 @@ main:has(>.shopify-section:last-child>.newsletter--photo)~* .pp-wave{background:
 .pp-worlds__links .pp-link{display:inline-flex;align-items:center;gap:8px;margin:8px 0;padding:4px 0;border-bottom:1px solid currentColor;text-decoration:none}
 main:has(>.shopify-section:last-child>.pp-compare)~* .pp-wave{background:var(--cream)}
 @media(max-width:760px){.pp-head{flex-wrap:nowrap;gap:10px}.pp-head .pp-link{padding:6px 12px;gap:6px}}
+
+/* Product page: delivery, returns and warranty */
+.pdp-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pdp-info__main{grid-column:1/-1;background:var(--cream)}
+.pdp-info li:not(.pdp-info__main){border-top:1px solid var(--line)}
+.pdp-info li:last-child{border-left:1px solid var(--line)}
+.pdp-info li:first-child:not(.pdp-info__main),.pdp-info li:first-child:not(.pdp-info__main)+li{border-top:0}
+.pdp-info__item{display:flex;align-items:center;gap:14px;height:100%;padding:16px;color:var(--ink)}
+.pdp-info__item i{display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--pink-soft)}
+.pdp-info__main .pdp-info__item i{background:var(--btn)}
+.pdp-info svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pdp-info__main svg{stroke:#fff}
+.pdp-info__item span{flex:1;min-width:0;font-size:14px;line-height:1.4;color:var(--muted)}
+.pdp-info__item strong{display:block;font:600 15px/1.35 var(--font-heading);color:var(--ink)}
+.pdp-info__main strong{font-size:17px}
+.pdp-info__main span{font-size:15px}
+.pdp-info__item b{font:400 24px/1 Arial,sans-serif;color:var(--btn)}
+a.pdp-info__item:hover{background:var(--cream)}
+a.pdp-info__item:focus-visible{outline-offset:-3px}
+@media(max-width:560px),(min-width:761px) and (max-width:1250px){
+ .pdp-info{grid-template-columns:minmax(0,1fr);margin:16px 0}
+ .pdp-info li:last-child{border-left:0;border-top:1px solid var(--line)!important}
+ .pdp-info__item{padding:13px 14px}
+}
