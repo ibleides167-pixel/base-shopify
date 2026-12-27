@@ -275,7 +275,7 @@
             {%- if product.description != blank -%}
               <details class="vk-acc__item" open>
                 <summary><span>Description</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
-                <div class="vk-acc__body description-content">{{ product.description }}</div>
+                <div class="vk-acc__body description-content">{%- if product.description contains ':</strong>' -%}{{ product.description | replace: ':</strong> ', '</strong><span>' | replace: '</li>', '</span></li>' }}{%- else -%}{{ product.description }}{%- endif -%}</div>
               </details>
             {%- endif -%}
           </div>

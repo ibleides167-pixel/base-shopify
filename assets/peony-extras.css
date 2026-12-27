@@ -92,3 +92,88 @@ main:has(>.shopify-section:last-child>.newsletter--photo)~* .pp-wave{background:
 .shopify-section:has(>.pp-compare)+.shopify-section>.pp-welcome{padding-top:20px}
 .shopify-section:has(>.pp-led)+.shopify-section>.vk-pfaq,.shopify-section:has(>.pp-story)+.shopify-section>.vk-pfaq,.shopify-section:has(>.pp-led)+.shopify-section+.shopify-section>.vk-pfaq{padding-top:0}
 @media(max-width:760px){.shopify-section:has(>.pp-compare)+.shopify-section>.pp-welcome{padding-top:12px}}
+
+/* One button colour for the whole shop: the rose of the banner */
+:root{--btn:#945064;--btn-dark:#783c54}
+.btn:not(.secondary),.card-buy__btn,.product-info .biw__btn{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn:not(.secondary):hover,.card-buy__btn:hover,.product-info .biw__btn:hover{background:var(--btn-dark);border-color:var(--btn-dark);color:#fff;opacity:1}
+.card-buy__btn--quiet{background:#fff;color:var(--btn)}
+.pp-welcome .btn:not(.secondary){background:#fff;border-color:#fff;color:var(--green)}
+.pp-welcome .btn:not(.secondary):hover{background:var(--pink-soft);border-color:var(--pink-soft);color:var(--green)}
+
+/* Header: menu centred between the logo and the icons */
+@media(min-width:901px){
+ .site-header .header-inner{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:clamp(12px,2vw,32px)}
+ .site-header .site-logo{justify-self:start}
+ .site-header .nav{margin:0;justify-content:center;gap:clamp(12px,1.9vw,36px)}
+ .site-header .header-icons{justify-self:end}
+}
+
+/* Link beside a row title: a clear outlined button */
+.pp-head{align-items:center}
+.pp-head .pp-link{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:8px 20px;border:1.5px solid var(--btn);border-radius:var(--r);color:var(--btn);font-size:15px;font-weight:600;line-height:1.2}
+.pp-head .pp-link span{margin:0;font-size:18px;vertical-align:0}
+.pp-head .pp-link:hover{background:var(--btn);color:#fff}
+
+/* Shop by routine: whole photo, button underneath */
+.pp-worlds .pp-cats a{display:flex;flex-direction:column;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pp-worlds .pp-cats img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.pp-worlds .pp-cats a>span{position:static;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:10px 0 0;padding:8px 12px;border-radius:var(--r);background:var(--btn);color:#fff;font:700 15px/1.25 var(--font-body)}
+.pp-worlds .pp-cats a>span>span{font:400 18px/1 Arial,sans-serif}
+.pp-worlds .pp-cats a:hover>span{background:var(--btn-dark)}
+.pp-worlds .pp-cats a:focus-visible{outline-offset:2px}
+
+/* Build your set: one panel across the page */
+.pp-set .pp-set__box{padding:clamp(18px,1.8vw,30px);border:0;border-radius:14px;background:var(--cream)}
+.pp-set__copy .section-title{margin:10px 0 12px}
+.pp-set .pp-set__item{background:#fff;border-radius:10px;padding:10px 10px 14px!important}
+.pp-set .pp-set__item input{top:18px!important;left:18px!important;width:26px;height:26px;accent-color:var(--btn)}
+.pp-set .pp-set__item select,.pp-set .pp-set__item>strong{margin:0 4px}
+.pp-set .pp-set__item label>span{padding:2px 4px 0}
+@media(min-width:761px){
+ .pp-set .pp-set__box{display:grid;grid-template-columns:minmax(230px,.95fr) minmax(0,3fr);grid-template-rows:1fr auto;gap:20px clamp(24px,2.8vw,52px)}
+ .pp-set__copy{align-self:end;padding-left:clamp(0px,.8vw,14px)}
+ .pp-set__items{grid-area:1/2/3/3}
+ .pp-set .pp-set__foot{align-self:start;display:block;margin:0 0 0 clamp(0px,.8vw,14px);padding-top:20px;border-top:1px solid var(--pink)}
+ .pp-set .pp-set__foot p{margin:0 0 16px}
+ .pp-set .pp-set__foot p strong{font-size:clamp(24px,1.9vw,32px);font-weight:700}
+ .pp-set .pp-set__foot .btn{width:100%}
+ .pp-set .pp-set__item label{font-size:clamp(14px,.95vw,17px)}
+ .pp-set .pp-set__item>strong{font-size:18px}
+}
+@media(max-width:760px){
+ .pp-set__copy{margin-bottom:18px}
+ .pp-set .pp-set__items{gap:8px}
+ .pp-set .pp-set__item{padding:5px 5px 10px!important}
+ .pp-set .pp-set__item input{top:9px!important;left:9px!important;width:22px;height:22px}
+ .pp-head .pp-link{padding:6px 14px;font-size:14px}
+ .pp-worlds .pp-cats a{padding:8px}
+}
+
+/* Product description: intro, benefit tiles, short sections */
+.product-info .vk-acc__item summary{font-size:17px}
+.product-info .description-content{font-size:16px;line-height:1.6}
+.description-content>p:first-child{margin-bottom:20px;color:var(--ink);font-size:17px}
+.product-info .description-content h3{margin:24px 0 10px;font:600 16px/1.35 var(--font-heading);color:var(--ink)}
+.product-info .description-content ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.product-info .description-content li{margin:0;padding:16px;border:0;border-radius:10px;background:var(--cream);font-size:15px;line-height:1.5}
+.product-info .description-content li span{display:block}
+.product-info .description-content li span::first-letter{text-transform:uppercase}
+.product-info .description-content li strong{display:block;margin-bottom:4px;font:600 15px/1.35 var(--font-heading)}
+
+/* How to use: numbered steps side by side */
+.vk-how{padding:var(--breath) 0}
+.pp-how{display:block;padding-block:0}
+.pp-how .section-title{margin:0 0 clamp(18px,1.8vw,28px)}
+.pp-how__steps>p,.pp-how__steps div>p{margin:0;max-width:62ch;font-size:17px;line-height:1.6}
+.pp-how__steps ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none;counter-reset:how}
+.pp-how__steps ol li{counter-increment:how;padding:22px;border-radius:14px;background:#fff;font-size:16px;line-height:1.5}
+.pp-how__steps ol li:before{content:counter(how);display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-bottom:16px;border-radius:50%;background:var(--btn);color:#fff;font:700 16px/1 var(--font-body)}
+@media(max-width:1000px){.pp-how__steps ol{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .product-info .description-content ul{grid-template-columns:1fr;gap:8px}
+ .product-info .description-content li{padding:14px}
+ .pp-how__steps ol{grid-template-columns:1fr;gap:8px}
+ .pp-how__steps ol li{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:center;padding:14px}
+ .pp-how__steps ol li:before{width:32px;height:32px;margin:0;font-size:15px}
+}

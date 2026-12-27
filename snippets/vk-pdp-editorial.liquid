@@ -1,16 +1,33 @@
-{% assign guide = product.metafields.custom.pdp_how_to_use %}
-{% assign steps = product.metafields.custom.how_to_use %}
-{% if guide != blank or steps != blank %}
+{%- comment -%} How to use. The rich text guide wins; otherwise the plain text field is shown as steps, one per sentence. {%- endcomment -%}
+{%- liquid
+  assign guide = product.metafields.custom.pdp_how_to_use
+  assign steps = product.metafields.custom.how_to_use.value
+  if guide == blank and steps != blank
+    assign parts = steps | newline_to_br | replace: '<br />', '. ' | replace: '; ', '. ' | split: '. '
+  endif
+-%}
+{%- if guide != blank or steps != blank -%}
   <section class="vk-how">
     <div class="page-width pp-how">
       <h2 class="section-title">How to use</h2>
-      <div>
-      {% if guide != blank %}
+      <div class="pp-how__steps">
+      {%- if guide != blank -%}
         {{ guide | metafield_tag }}
-      {% else %}
-        {{ steps | metafield_tag }}
-      {% endif %}
+      {%- elsif parts.size > 1 -%}
+        <ol>
+          {%- for part in parts -%}
+            {%- assign line = part | strip -%}
+            {%- if line == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign first = line | slice: 0 | upcase -%}
+            {%- assign rest = line | slice: 1, 600 -%}
+            {%- assign last = line | slice: -1 -%}
+            <li>{{ first | append: rest | escape }}{% unless last == '.' %}.{% endunless %}</li>
+          {%- endfor -%}
+        </ol>
+      {%- else -%}
+        <p>{{ steps | escape }}</p>
+      {%- endif -%}
       </div>
     </div>
   </section>
-{% endif %}
+{%- endif -%}

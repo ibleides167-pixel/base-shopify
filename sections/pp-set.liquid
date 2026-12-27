@@ -14,13 +14,13 @@
   endfor
 -%}
 {%- if ready > 1 -%}
-<section class="pp-set"><div class="page-width pp-set__grid">
+<section class="pp-set"><div class="page-width">
+  <div class="pp-set__box" data-set data-percent="{{ section.settings.offer_percent }}" data-min="{{ section.settings.offer_min }}" data-start="{{ section.settings.offer_start | escape }}">
   <div class="pp-set__copy">
     {% if section.settings.label != blank %}<p class="pp-label">{{ section.settings.label | escape }}</p>{% endif %}
     <h2 class="section-title">{{ section.settings.title | escape }}</h2>
     <p>{{ section.settings.text | escape }}</p>
   </div>
-  <div class="pp-set__box" data-set data-percent="{{ section.settings.offer_percent }}" data-min="{{ section.settings.offer_min }}" data-start="{{ section.settings.offer_start | escape }}">
     <div class="pp-set__items">
     {%- for p in section.settings.picks -%}
       {%- if p.available -%}
@@ -28,7 +28,7 @@
         <div class="pp-set__item">
           <input type="checkbox" checked id="set-{{ section.id }}-{{ p.id }}" data-set-check>
           <label for="set-{{ section.id }}-{{ p.id }}">
-            {%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 }}{%- endif -%}
+            {%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 1000 | image_tag: widths: '240,400,600,800,1000', sizes: '(max-width: 760px) 30vw, 24vw', loading: 'lazy', alt: '' }}{%- endif -%}
             <span>{{ p.title | escape }}{%- if p.variants.size == 1 and v.title != 'Default Title' -%}<small>{{ v.title | escape }}</small>{%- endif -%}</span>
           </label>
           {%- if p.variants.size > 1 -%}
