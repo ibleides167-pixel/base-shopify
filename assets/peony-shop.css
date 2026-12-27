@@ -147,3 +147,4 @@
 .cd .cd-add{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;min-height:40px;display:inline-flex;align-items:center}
 .cd .cd-upsell h3{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
 .product-card:not(:has(.card-buy)) .card-content{align-content:flex-start}
+.pp-set__item small,.biw__opt{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}

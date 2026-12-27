@@ -251,11 +251,11 @@
                 <span class="biw__label">Buy it with</span>
                 <a class="biw__title" href="{{ biw.url }}">{{ biw.title | escape }}</a>
                 <span class="biw__price">{{ biw_v.price | money }}</span>
-                {%- unless biw.has_only_default_variant -%}
+                {%- if biw.variants.size > 1 -%}
                   <select class="biw__select" data-pair-variant aria-label="Option for {{ biw.title | escape }}">
                     {%- for bv in biw.variants -%}{%- if bv.available -%}<option value="{{ bv.id }}" data-cents="{{ bv.price }}"{% if bv.id == biw_v.id %} selected{% endif %}>{{ bv.title | escape }}</option>{%- endif -%}{%- endfor -%}
                   </select>
-                {%- endunless -%}
+                {%- elsif biw_v.title != 'Default Title' -%}<small class="biw__opt">{{ biw_v.title | escape }}</small>{%- endif -%}
               </div>
               <button class="biw__btn" type="button" data-pair-add data-id="{{ biw_v.id }}" data-cents="{{ biw_v.price }}">Add both <span data-pair-total>&middot; {{ v.price | plus: biw_v.price | money }}</span></button>
             </div>

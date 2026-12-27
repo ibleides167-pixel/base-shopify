@@ -27,13 +27,13 @@
           <input type="checkbox" checked id="set-{{ section.id }}-{{ p.id }}" data-set-check>
           <label for="set-{{ section.id }}-{{ p.id }}">
             {%- if p.featured_image != blank -%}{{ p.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 }}{%- endif -%}
-            <span>{{ p.title | escape }}</span>
+            <span>{{ p.title | escape }}{%- if p.variants.size == 1 and v.title != 'Default Title' -%}<small>{{ v.title | escape }}</small>{%- endif -%}</span>
           </label>
-          {%- unless p.has_only_default_variant -%}
+          {%- if p.variants.size > 1 -%}
             <select data-set-variant aria-label="Option for {{ p.title | escape }}">
               {%- for o in p.variants -%}{%- if o.available -%}<option value="{{ o.id }}" data-cents="{{ o.price }}"{% if o.id == v.id %} selected{% endif %}>{{ o.title | escape }}</option>{%- endif -%}{%- endfor -%}
             </select>
-          {%- endunless -%}
+          {%- endif -%}
           <strong data-set-price data-id="{{ v.id }}" data-cents="{{ v.price }}">{{ v.price | money }}</strong>
         </div>
       {%- endif -%}

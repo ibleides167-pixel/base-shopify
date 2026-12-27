@@ -47,7 +47,7 @@
     </div>
   </a>
   {%- if product.available -%}
-    {%- if product.has_only_default_variant and product.requires_selling_plan != true -%}
+    {%- if product.variants.size == 1 and product.requires_selling_plan != true -%}
       <form class="card-buy" action="{{ routes.cart_add_url }}" method="post">
         <input type="hidden" name="id" value="{{ v.id }}">
         <button class="card-buy__btn" type="submit" aria-label="Add {{ product.title | escape }} to cart">Add to cart</button>
