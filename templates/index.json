@@ -32,7 +32,8 @@
       },
       "block_order": [
         "b0"
-      ]
+      ],
+      "disabled": true
     },
     "edit": {
       "type": "pp-edit",
@@ -44,8 +45,13 @@
           "rechargeable-led-face-mask",
           "3-in-1-heated-round-styling-brush",
           "hot-cold-ems-facial-massager",
-          "n7-neck-shoulder-massager"
-        ]
+          "n7-neck-shoulder-massager",
+          "led-face-neck-device",
+          "red-light-scalp-massager",
+          "ems-facial-device",
+          "electric-cupping-massager"
+        ],
+        "main_heading": true
       }
     },
     "category": {
@@ -192,7 +198,7 @@
           "settings": {
             "icon": "truck",
             "title": "UK delivery",
-            "text": "Times and costs, before you order",
+            "text": "Free, in 7 to 15 working days",
             "link": "/pages/delivery-returns"
           }
         },
@@ -253,10 +259,10 @@
     "hero",
     "promise",
     "edit",
+    "faq",
     "category",
     "set",
     "guide",
-    "faq",
     "newsletter"
   ]
 }

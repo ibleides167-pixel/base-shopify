@@ -1,11 +1,16 @@
-<section class="pp-promise" aria-label="Shopping with us"><div class="page-width pp-promise__row">
-  {% for block in section.blocks %}
-    <a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
-      {% render 'icon', name: block.settings.icon %}
-      <span><strong>{{ block.settings.title | escape }}</strong>{{ block.settings.text | escape }}</span>
-    </a>
-  {% endfor %}
-</div></section>
+{%- comment -%} One moving line. It pauses on hover, on focus and with the button, and stays still for reduced motion. {%- endcomment -%}
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    <a href="{{ block.settings.link }}">{% render 'icon', name: block.settings.icon %}<strong>{{ block.settings.title | escape }}</strong><span>{{ block.settings.text | escape }}</span></a>
+  {%- endfor -%}
+{%- endcapture -%}
+<section class="pp-ticker" aria-label="Shopping with us">
+  <div class="pp-ticker__view"><div class="pp-ticker__track">
+    <div class="pp-ticker__set">{{ items }}</div>
+    {%- for i in (1..3) -%}<div class="pp-ticker__set" aria-hidden="true" inert>{{ items }}</div>{%- endfor -%}
+  </div></div>
+  <button type="button" data-ticker-pause aria-label="Pause moving text">&#10074;&#10074;</button>
+</section>
 {% schema %}
 {
   "name": "Service links",

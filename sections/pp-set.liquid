@@ -21,6 +21,7 @@
     <p>{{ section.settings.text | escape }}</p>
   </div>
   <div class="pp-set__box" data-set data-percent="{{ section.settings.offer_percent }}" data-min="{{ section.settings.offer_min }}" data-start="{{ section.settings.offer_start | escape }}">
+    <div class="pp-set__items">
     {%- for p in section.settings.picks -%}
       {%- if p.available -%}
         {%- assign v = p.selected_or_first_available_variant -%}
@@ -39,6 +40,7 @@
         </div>
       {%- endif -%}
     {%- endfor -%}
+    </div>
     <div class="pp-set__foot">
       <p aria-live="polite">Total <s data-set-was hidden></s> <strong data-set-total>{{ sum | money }}</strong><small data-set-offer hidden></small></p>
       <button class="btn" type="button" data-set-add>Add <span data-set-count>{{ ready }}</span> to cart</button>

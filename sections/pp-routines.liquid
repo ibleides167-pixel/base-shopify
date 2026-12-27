@@ -1,6 +1,6 @@
 <section class="pp-worlds"><div class="page-width">
   <div class="pp-head"><h2>{{ section.settings.title | escape }}</h2><a class="pp-link" href="{{ section.settings.more }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
-  <div class="pp-cats">
+  <div class="pp-cats pp-row-m">
   {% for block in section.blocks %}
     {% assign cat = block.settings.category %}
     {% assign photo = block.settings.photo | default: cat.image | default: cat.products.first.featured_image %}

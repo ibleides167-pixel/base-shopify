@@ -82,8 +82,8 @@
   },
   "order": [
     "main",
-    "recommendations",
     "faq",
+    "recommendations",
     "newsletter"
   ]
 }

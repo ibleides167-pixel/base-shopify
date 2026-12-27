@@ -46,7 +46,7 @@
         {%- if in_cart == false and p.available and shown < 4 -%}{%- render 'product-card', product: p -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
       {%- endfor -%}
     {%- endcapture -%}
-    {%- if shown > 0 -%}<div class="pp-cart__recs"><div class="pp-head"><h2>{{ section.settings.heading | escape }}</h2></div><div class="grid products">{{ cards }}</div></div>{%- endif -%}
+    {%- if shown > 0 -%}<div class="pp-cart__recs"><div class="pp-head"><h2>{{ section.settings.heading | escape }}</h2>{% render "pp-row-nav" %}</div><div class="grid products pp-row" data-row>{{ cards }}</div></div>{%- endif -%}
   {%- endif -%}
 </div></section>
 <script>
