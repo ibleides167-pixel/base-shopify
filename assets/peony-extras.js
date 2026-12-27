@@ -45,7 +45,7 @@
   var KS='peony-saved',KR='peony-seen',root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
   function read(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.filter(function(h){return /^[\w%\u0080-\uffff-]+$/.test(h)}).slice(0,12):[]}catch(e){return []}}
   function write(k,v){try{localStorage.setItem(k,JSON.stringify(v.slice(0,12)));return true}catch(e){return false}}
-  var btn=$('[data-save]'),here=btn?btn.dataset.handle:null,cache={};
+  var btn=$('[data-wish]'),here=btn?btn.dataset.handle:null,cache={};
   function get(h){return cache[h]||(cache[h]=fetch(root+'products/'+h+'.js').then(function(r){return r.ok?r.json():null}).catch(function(){return null}))}
   function money(c){return window.PeonyCart?PeonyCart.money(c):'£'+(c/100).toFixed(2)}
   function card(p,saved){

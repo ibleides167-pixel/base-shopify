@@ -233,7 +233,7 @@
           <a class="pdp-trust__item" href="/pages/delivery-returns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-2 8.5-6 8.5-11.5V5L12 2.5 3.5 5v4.5C3.5 15 7 19 12 21z"/><path d="M8.6 11.4l2.3 2.3 4.5-5"/></svg><span>{{ section.settings.trust_1 | default: 'Delivery & returns' }}</span></a>
           <a class="pdp-trust__item" href="/pages/warranty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.4 3.2 5.4 4.2 7.5 4.2 0 7.4-3.3 11.6-7.5 14.3C7.8 18.8 4.5 14.6 4.5 7.2 6.6 7.2 9.6 6.2 12 3z"/></svg><span>{{ section.settings.trust_2 | default: 'Warranty & support' }}</span></a>
         </div>
-        <button class="pdp-save" type="button" data-save data-handle="{{ product.handle | escape }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.7A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8 3.1c0 6-8 10.7-8 10.7z"/></svg><span>Save for later</span></button>
+        <button class="pdp-save" type="button" data-wish data-handle="{{ product.handle | escape }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.7-8-10.7A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8 3.1c0 6-8 10.7-8 10.7z"/></svg><span>Save for later</span></button>
         {%- if section.settings.show_buy_with and product.available -%}
           {%- assign biw = nil -%}
           {%- assign pairs = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value -%}
