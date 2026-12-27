@@ -1,9 +1,10 @@
 {%- assign tag = 'h2' -%}{%- if section.settings.main_heading -%}{%- assign tag = 'h1' -%}{%- endif -%}
 <section class="page-width pp-spread">
-  <div class="pp-head"><{{ tag }}>{{ section.settings.title | escape }}</{{ tag }}><span class="pp-head__side">{% render 'pp-row-nav' %}<a class="pp-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></span></div>
+  <div class="pp-head"><{{ tag }}>{{ section.settings.title | escape }}</{{ tag }}><a class="pp-link" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
   <div class="grid products pp-row" data-row>
     {% for pick in section.settings.picks %}{% render 'product-card', product: pick %}{% endfor %}
   </div>
+  {% render 'pp-row-nav' %}
 </section>
 {% schema %}
 {

@@ -1,11 +1,11 @@
 <section class="pp-worlds"><div class="page-width">
-  <div class="pp-head"><h2>{{ section.settings.title | escape }}</h2><a class="pp-link" href="{{ section.settings.more }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
+  <div class="pp-worlds__head"><h2>{{ section.settings.title | escape }}</h2>{% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}<a class="pp-link" href="{{ section.settings.more }}">{{ section.settings.label | escape }} <span aria-hidden="true">→</span></a></div>
   <div class="pp-cats pp-row-m">
   {% for block in section.blocks %}
     {% assign cat = block.settings.category %}
     {% assign photo = block.settings.photo | default: cat.image | default: cat.products.first.featured_image %}
     <a href="{{ cat.url }}" {{ block.shopify_attributes }}>
-      {% if photo != blank %}{{ photo | image_url: width: 820 | image_tag: widths: '220,350,500,700,820', sizes: '(max-width: 760px) 45vw, 22vw', loading: 'lazy', alt: '' }}{% endif %}
+      {% if photo != blank %}{{ photo | image_url: width: 820 | image_tag: widths: '220,350,500,700,820', sizes: '(max-width: 760px) 62vw, 24vw', loading: 'lazy', alt: '' }}{% endif %}
       <span>{{ cat.title | escape }} <span aria-hidden="true">↗</span></span>
     </a>
   {% endfor %}
@@ -19,6 +19,11 @@
       "type": "text",
       "id": "title",
       "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
     },
     {
       "type": "url",

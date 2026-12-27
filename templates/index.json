@@ -59,7 +59,8 @@
       "settings": {
         "title": "Shop by routine",
         "more": "/pages/shop-by-concern",
-        "label": "Shop by concern"
+        "label": "Shop by concern",
+        "text": "Pick the part of your evening you want to start with."
       },
       "blocks": {
         "b0": {
@@ -236,7 +237,8 @@
         "b2",
         "b3"
       ],
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "set": {
       "type": "pp-set",
@@ -253,6 +255,16 @@
         "offer_min": 3,
         "offer_start": "2027-01-01T00:00:00-04:00"
       }
+    },
+    "welcome": {
+      "type": "pp-welcome",
+      "settings": {
+        "image": "shopify://shop_images/peony-led-mask-home-hero-jpg-webp.webp",
+        "title": "Welcome to Peony & Pulse",
+        "text": "<p>Good beauty technology should make your routine feel simpler, not more complicated.</p><p><strong>Tools for skin, hair and body, at home and in your own time.</strong></p>",
+        "label": "Our story",
+        "link": "/pages/about"
+      }
     }
   },
   "order": [
@@ -263,6 +275,7 @@
     "category",
     "set",
     "guide",
+    "welcome",
     "newsletter"
   ]
 }

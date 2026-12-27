@@ -20,10 +20,26 @@
             "text": "Free UK delivery on eligible orders",
             "link": "/pages/delivery-returns"
           }
+        },
+        "m2": {
+          "type": "message",
+          "settings": {
+            "text": "Arrives in 7 to 15 working days",
+            "link": "/pages/delivery-returns"
+          }
+        },
+        "m3": {
+          "type": "message",
+          "settings": {
+            "text": "12-month warranty on eligible devices",
+            "link": "/pages/warranty"
+          }
         }
       },
       "block_order": [
-        "m1"
+        "m1",
+        "m2",
+        "m3"
       ],
       "settings": {}
     },

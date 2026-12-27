@@ -1,0 +1,22 @@
+{%- comment -%} Brand panel: a photo beside a colour block. {%- endcomment -%}
+<section class="pp-welcome">
+  {% if section.settings.image != blank %}<div class="pp-welcome__photo">{{ section.settings.image | image_url: width: 1400 | image_tag: widths: '420,700,1000,1400', sizes: '(max-width: 760px) 100vw, 50vw', loading: 'lazy' }}</div>{% endif %}
+  <div class="pp-welcome__copy">
+    <h2>{{ section.settings.title | escape }}</h2>
+    {{ section.settings.text }}
+    {% if section.settings.label != blank and section.settings.link != blank %}<a class="btn" href="{{ section.settings.link }}">{{ section.settings.label | escape }}</a>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Brand panel",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "title", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "label", "label": "Button label" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Brand panel" }]
+}
+{% endschema %}

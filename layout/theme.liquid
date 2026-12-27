@@ -9,12 +9,13 @@
   {%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap">
   {{ content_for_header }}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   {{ 'velkrova-refine.css' | asset_url | stylesheet_tag }}
   {{ 'peony.css' | asset_url | stylesheet_tag }}
   {{ 'peony-shop.css' | asset_url | stylesheet_tag }}
+  {{ 'peony-bold.css' | asset_url | stylesheet_tag }}
 
   {%- if template.name == 'product' and product != blank -%}
     {%- assign pv = product.selected_or_first_available_variant -%}
