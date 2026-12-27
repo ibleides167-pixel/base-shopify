@@ -1,0 +1,15 @@
+{%- comment -%} Saved and recently viewed products. Kept in the shopper's own browser; hidden until there is something to show. {%- endcomment -%}
+<section class="page-width pp-recent" data-recent hidden>
+  <div data-recent-list="saved" hidden><div class="pp-head"><h2>{{ section.settings.saved | escape }}</h2></div><div class="grid products pp-row" data-items></div></div>
+  <div data-recent-list="seen" hidden><div class="pp-head"><h2>{{ section.settings.seen | escape }}</h2></div><div class="grid products pp-row" data-items></div></div>
+</section>
+{% schema %}
+{
+  "name": "Saved and recently viewed",
+  "settings": [
+    { "type": "text", "id": "saved", "label": "Saved heading", "default": "Saved for later" },
+    { "type": "text", "id": "seen", "label": "Recently viewed heading", "default": "Recently viewed" }
+  ],
+  "presets": [{ "name": "Saved and recently viewed" }]
+}
+{% endschema %}

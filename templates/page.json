@@ -12,9 +12,169 @@
     "main": {
       "type": "main-page",
       "settings": {}
+    },
+    "compare": {
+      "type": "pp-compare",
+      "blocks": {
+        "d1": {
+          "type": "device",
+          "settings": {
+            "product": "rechargeable-led-face-mask",
+            "area": "Face",
+            "format": "Hands-free mask",
+            "technology": "LED",
+            "power": "Rechargeable",
+            "detail": "A face-only, hands-free format with seven selectable light colours."
+          }
+        },
+        "d2": {
+          "type": "device",
+          "settings": {
+            "product": "3-in-1-heated-round-styling-brush",
+            "area": "Hair",
+            "format": "Styling brush",
+            "technology": "Heated styling",
+            "power": "UK mains power",
+            "detail": "A heated round brush for styling dry hair."
+          }
+        },
+        "d3": {
+          "type": "device",
+          "settings": {
+            "product": "red-light-scalp-massager",
+            "area": "Scalp",
+            "format": "Handheld",
+            "technology": "Massage and red light",
+            "power": "Rechargeable",
+            "detail": "A handheld scalp-care format combining massage and red light."
+          }
+        },
+        "d4": {
+          "type": "device",
+          "settings": {
+            "product": "anlan-rf-ems-facial-device",
+            "area": "Face and neck",
+            "format": "Handheld",
+            "technology": "RF and EMS",
+            "detail": "A handheld RF and EMS format. Follow the product’s conductive-gel guidance."
+          }
+        },
+        "d5": {
+          "type": "device",
+          "settings": {
+            "product": "hot-cold-ems-facial-massager",
+            "area": "Face",
+            "format": "Handheld",
+            "technology": "EMS with hot and cold settings",
+            "detail": "A handheld facial device with hot, cold and EMS settings."
+          }
+        },
+        "d6": {
+          "type": "device",
+          "settings": {
+            "product": "led-face-neck-device",
+            "area": "Face and neck",
+            "format": "Handheld",
+            "technology": "LED",
+            "detail": "A handheld format to guide over the face and neck. Black or White options."
+          }
+        },
+        "d7": {
+          "type": "device",
+          "settings": {
+            "product": "ems-facial-device",
+            "area": "Face",
+            "format": "Handheld",
+            "technology": "EMS",
+            "detail": "Standard and LED Vibration options. Features depend on the selected option."
+          }
+        },
+        "d8": {
+          "type": "device",
+          "settings": {
+            "product": "body-contouring-massager",
+            "area": "Body",
+            "format": "Handheld",
+            "technology": "EMS and massage",
+            "detail": "A handheld device for a body-care routine. Check the product instructions."
+          }
+        },
+        "d9": {
+          "type": "device",
+          "settings": {
+            "product": "ipl-hair-removal-device",
+            "area": "Body",
+            "format": "Handheld",
+            "technology": "IPL",
+            "detail": "White IPL device with a UK plug. Check the model’s suitability chart before ordering."
+          }
+        },
+        "d10": {
+          "type": "device",
+          "settings": {
+            "product": "led-face-neck-mask-7-colour",
+            "area": "Face and neck",
+            "format": "Two-piece mask",
+            "technology": "LED",
+            "detail": "Separate face and neck sections with individual fastening."
+          }
+        },
+        "d11": {
+          "type": "device",
+          "settings": {
+            "product": "32mm-automatic-hair-curler",
+            "area": "Hair",
+            "format": "Automatic curler",
+            "technology": "Heated styling",
+            "detail": "An automatic curler with a 32 mm barrel."
+          }
+        },
+        "d12": {
+          "type": "device",
+          "settings": {
+            "product": "rechargeable-electric-nail-drill",
+            "area": "Nails",
+            "format": "Handheld",
+            "technology": "Electric filing",
+            "power": "Rechargeable",
+            "detail": "A rechargeable electric nail drill. Choose an available colour."
+          }
+        },
+        "d13": {
+          "type": "device",
+          "settings": {
+            "product": "n7-neck-shoulder-massager",
+            "area": "Neck and shoulders",
+            "format": "Wearable",
+            "technology": "Kneading massage",
+            "detail": "A wearable kneading format for the neck and shoulders."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6",
+        "d7",
+        "d8",
+        "d9",
+        "d10",
+        "d11",
+        "d12",
+        "d13"
+      ],
+      "settings": {
+        "heading": "Compare beauty devices",
+        "text": "Filter by area, format or price, then compare up to three side by side.",
+        "page": "compare-facial-devices"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "compare"
   ]
 }

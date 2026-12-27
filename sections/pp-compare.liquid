@@ -1,0 +1,64 @@
+{%- comment -%} Filter devices and compare up to three. Prices and stock are live. {%- endcomment -%}
+{%- assign show = true -%}
+{%- if section.settings.page != blank and page.handle != section.settings.page.handle -%}{%- assign show = false -%}{%- endif -%}
+{%- if show -%}
+<section class="pp-compare" data-compare>
+  <div class="page-width">
+    <div class="pp-compare__head">
+      <div><h2>{{ section.settings.heading | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+      <form class="pp-compare__filters" data-compare-form hidden>
+        <label>Area<select name="area"><option value="">All areas</option></select></label>
+        <label>Format<select name="format"><option value="">All formats</option></select></label>
+        <label>Price<select name="price"><option value="">Any price</option>{%- assign bands = '4000,7000,11000' | split: ',' -%}{%- for b in bands -%}{%- assign n = b | plus: 0 -%}<option value="{{ n }}">Up to {{ n | money }}</option>{%- endfor -%}</select></label>
+      </form>
+    </div>
+    <p class="pp-compare__count" data-compare-count role="status"></p>
+    <div class="pp-compare__row">
+      {%- for block in section.blocks -%}
+        {%- assign d = block.settings.product -%}
+        {%- if d == blank or d.available == false -%}{%- continue -%}{%- endif -%}
+        <article class="pp-compare__card" data-device data-id="{{ d.id }}" data-title="{{ d.title | escape }}" data-url="{{ d.url }}" data-cents="{{ d.price_min }}"
+          data-price="{% if d.price_varies %}From {% endif %}{{ d.price_min | money | strip_html | escape }}" data-area="{{ block.settings.area | escape }}" data-format="{{ block.settings.format | escape }}"
+          data-technology="{{ block.settings.technology | escape }}" data-power="{{ block.settings.power | escape }}" data-detail="{{ block.settings.detail | escape }}" {{ block.shopify_attributes }}>
+          <a href="{{ d.url }}">
+            {%- if d.featured_image != blank -%}<img src="{{ d.featured_image | image_url: width: 500 }}" alt="" width="500" height="500" loading="lazy">{%- endif -%}
+            <small>{{ block.settings.area | escape }} &middot; {{ block.settings.format | escape }}</small>
+            <h3>{{ d.title | escape }}</h3>
+            <span class="price">{% if d.price_varies %}From {% endif %}{{ d.price_min | money }}</span>
+          </a>
+          <label class="pp-compare__check"><input type="checkbox" data-compare-check>Compare<span class="visually-hidden skip-link"> {{ d.title | escape }}</span></label>
+        </article>
+      {%- endfor -%}
+    </div>
+    <p data-compare-empty hidden>No devices match these filters. Try another area or price.</p>
+    <div class="pp-compare__tray" data-compare-tray hidden><p data-compare-picked></p><div><button class="btn" type="button" data-compare-open></button><button class="pp-link" type="button" data-compare-clear>Clear</button></div></div>
+    <div class="pp-compare__result" data-compare-result hidden tabindex="-1" role="region" aria-label="Comparison"><table data-compare-table></table></div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Compare devices",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "page", "id": "page", "label": "Show only on this page", "info": "Use when the section sits in the general page template." }
+  ],
+  "blocks": [
+    {
+      "type": "device",
+      "name": "Device",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "area", "label": "Area" },
+        { "type": "text", "id": "format", "label": "Format" },
+        { "type": "text", "id": "technology", "label": "Technology" },
+        { "type": "text", "id": "power", "label": "Power" },
+        { "type": "text", "id": "detail", "label": "Good to know" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Compare devices" }]
+}
+{% endschema %}

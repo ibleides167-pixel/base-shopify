@@ -18,6 +18,7 @@
   {{ 'peony.css' | asset_url | stylesheet_tag }}
   {{ 'peony-shop.css' | asset_url | stylesheet_tag }}
   {{ 'peony-bold.css' | asset_url | stylesheet_tag }}
+  {{ 'peony-extras.css' | asset_url | stylesheet_tag }}
 
   {%- if template.name == 'product' and product != blank -%}
     {%- assign pv = product.selected_or_first_available_variant -%}
@@ -65,4 +66,5 @@
 <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
 {% sections 'footer-group' %}
 <script src="{{ 'peony-rows.js' | asset_url }}" defer></script>
+<script src="{{ 'peony-extras.js' | asset_url }}" defer></script>
 </body></html>

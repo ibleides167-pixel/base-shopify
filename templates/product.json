@@ -72,18 +72,520 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "heading": "The Peony & Pulse letter",
-        "text": "New arrivals, simple routines and tips for your devices.",
+        "heading": "A little beauty inspiration in your inbox",
+        "text": "Practical beauty guides, new arrivals and offers. Unsubscribe any time.",
         "placeholder": "Your email address",
         "button_label": "Sign up",
-        "success": "Thank you for joining."
+        "success": "Thank you for joining.",
+        "photo": "shopify://shop_images/peony-newsletter-floral-png-webp.webp"
+      }
+    },
+    "led": {
+      "type": "pp-led",
+      "settings": {
+        "product": "rechargeable-led-face-mask",
+        "image": "shopify://shop_images/peony-redo-25-0-fdf4f6-png-webp.webp",
+        "heading": "Seven light colours. Choose your setting.",
+        "text": "Tap a colour to preview it. On the mask, one button moves through all seven.",
+        "note": "Illustrative preview. The colours describe the light, not a result on your skin.",
+        "safety_heading": "Before you use the light",
+        "safety": "Read the supplied manual first, and follow its eye-protection and session-time instructions.\nNever look directly at the LEDs.\nIf you take medication that makes you sensitive to light, check with your doctor first.\nStop if you feel discomfort or notice irritation.",
+        "safety_label": "Device care & safety",
+        "safety_link": "/pages/device-care-safety"
+      }
+    },
+    "story": {
+      "type": "pp-story",
+      "blocks": {
+        "s1": {
+          "type": "story",
+          "settings": {
+            "product": "anlan-rf-ems-facial-device",
+            "heading": "Beauty technology, beautifully within reach.",
+            "text": "Bring a more focused touch to your face and neck routine with ANLAN’s handheld combination of RF and EMS. Take your time, choose the appropriate mode and use a suitable conductive product as directed.",
+            "benefits": "Two technologies | RF and EMS in one handheld tool.\nFace and neck care | Designed for both areas, within the supplied guidance.\nConsidered application | Use with conductive gel or serum as instructed."
+          }
+        },
+        "s2": {
+          "type": "story",
+          "settings": {
+            "product": "hot-cold-ems-facial-massager",
+            "heading": "A facial ritual that feels like yours.",
+            "text": "From a warming step to a cooling setting, make your skincare moment more versatile with this handheld facial massager. Its EMS function adds another option for your jaw and cheek routine.",
+            "benefits": "Hot and cold settings | Choose the temperature mode appropriate to your routine.\nEMS function | An additional setting for facial massage.\nHandheld format | Guide the device with care along suitable areas."
+          }
+        },
+        "s3": {
+          "type": "story",
+          "settings": {
+            "product": "led-face-neck-device",
+            "heading": "Bring a little light to your beauty routine.",
+            "text": "Discover a handheld approach to LED care for your face and neck. Several light settings and a compact format give you a practical way to incorporate light technology at your dressing table.",
+            "benefits": "Versatile light settings | Select a mode in accordance with the instructions.\nFace and neck design | A handheld tool for both areas.\nChoose your finish | Available in black or white."
+          }
+        },
+        "s4": {
+          "type": "story",
+          "settings": {
+            "product": "ems-facial-device",
+            "heading": "A little detail makes all the difference.",
+            "text": "Give your jawline and cheek routine a dedicated tool with this compact EMS device. Compare standard and LED-plus-vibration configurations to find the option that suits your preferences.",
+            "benefits": "Compact EMS format | Easy to hold while following your routine.\nModel choice | Compare standard and LED-plus-vibration versions.\nGuided application | Use with a conductive gel or serum as directed."
+          }
+        },
+        "s5": {
+          "type": "story",
+          "settings": {
+            "product": "3-in-1-heated-round-styling-brush",
+            "heading": "Your styling ritual, beautifully simplified.",
+            "text": "For the mornings when you want to feel put together without juggling multiple tools, discover a heated round brush designed to help smooth, shape and add volume to clean, dry hair.",
+            "benefits": "Ceramic barrel | A heated round styling surface for shaping each section.\nAdjustable heat | Choose a setting suited to your hair and guide.\nUK plug | A mains-powered styling tool for your dressing table."
+          }
+        },
+        "s6": {
+          "type": "story",
+          "settings": {
+            "product": "red-light-scalp-massager",
+            "heading": "Give your scalp the attention it deserves.",
+            "text": "Make a few moments for a tactile scalp-care ritual. A soft massage head, adjustable speeds and a red-light setting give you options to explore at your own pace.",
+            "benefits": "Soft-head design | A dedicated massage surface for scalp care.\nAdjustable speeds | Select the setting that suits your routine.\nCordless convenience | A handheld tool for dry or oiled scalp use as directed."
+          }
+        },
+        "s7": {
+          "type": "story",
+          "settings": {
+            "product": "electric-cupping-massager",
+            "heading": "Body care, at your own pace.",
+            "text": "Discover a hands-on body-care ritual with adjustable suction and heat in one electric cupping device. Choose suitable settings and areas with the supplied instructions close at hand.",
+            "benefits": "Electric cupping | A dedicated suction-based format.\nAdjustable heat and suction | Choose settings within the guide.\nPersonal choice | Available in grey or green."
+          }
+        },
+        "s8": {
+          "type": "story",
+          "settings": {
+            "product": "heated-cupping-scraping-body-massager",
+            "heading": "More ways to make time for yourself.",
+            "text": "Bring heat, vacuum cupping and rolling contact together in a compact body-care device. Nine levels per mode let you explore the settings recommended in its instructions.",
+            "benefits": "Two modes | Heat and vacuum cupping in one device.\nRolling contact | Eight rolling steel balls in the massage head.\nUSB-C charging | A cordless format with nine levels per mode."
+          }
+        },
+        "s9": {
+          "type": "story",
+          "settings": {
+            "product": "body-contouring-massager",
+            "heading": "Four functions. One considered body-care ritual.",
+            "text": "Explore a compact rechargeable body massager with several listed technologies in one design. Choose each mode as directed.",
+            "benefits": "Multiple functions | EMS, vacuum, light and infusion modes are listed.\nRechargeable battery | 1400 mAh capacity for cordless use.\nCompact design | A handheld format for suitable body areas."
+          }
+        },
+        "s10": {
+          "type": "story",
+          "settings": {
+            "product": "bluetooth-bathroom-scale",
+            "heading": "Your readings, at your fingertips.",
+            "text": "Keep your measurements in one place with a Bluetooth scale and companion app. Review weight readings and body-composition estimates over time without turning them into a judgement of your wellbeing.",
+            "benefits": "Bluetooth connection | Pair with the companion app.\nReading history | Review your previous measurements in the app.\nMultiple readings | Weight and estimated body-composition data."
+          }
+        },
+        "s11": {
+          "type": "story",
+          "settings": {
+            "product": "ipl-hair-removal-device",
+            "heading": "Make hair removal part of your own routine.",
+            "text": "This white IPL device comes with a UK plug. Check the manufacturer’s skin tone and hair colour suitability chart for this model before ordering."
+          }
+        },
+        "s12": {
+          "type": "story",
+          "settings": {
+            "product": "facial-steamer",
+            "heading": "Create a spa-inspired moment at home.",
+            "text": "Make room for a warm-mist facial step at your dressing table. Compare the three model options, then follow the selected model’s water, distance and session guidance.",
+            "benefits": "Warm-mist format | A dedicated facial steamer.\nThree model options | Compare the configurations before ordering.\nGuided routine | Use the water type and fill level specified by the manual."
+          }
+        },
+        "s13": {
+          "type": "story",
+          "settings": {
+            "product": "electric-pore-cleansing-device",
+            "heading": "A more considered cleansing step.",
+            "text": "Discover a rechargeable suction tool with interchangeable heads for targeted pore care. Use only the appropriate head and suction setting for your skin as directed.",
+            "benefits": "Interchangeable heads | Choose the head described for the intended area.\nSuction-based design | A dedicated pore-cleansing format.\nCordless use | Recharge the device between sessions."
+          }
+        },
+        "s14": {
+          "type": "story",
+          "settings": {
+            "product": "rechargeable-led-vanity-mirror",
+            "heading": "See your beauty in a better light.",
+            "text": "Make getting ready feel a little more considered with a folding LED mirror. Adjustable brightness and a rechargeable design bring useful light to your everyday beauty space.",
+            "benefits": "Adjustable LED brightness | Choose the lighting you prefer.\nFolding design | Adjust the angle and fold for storage.\nRechargeable convenience | Choose from available sizes and colours."
+          }
+        },
+        "s15": {
+          "type": "story",
+          "settings": {
+            "product": "handheld-body-massage-device",
+            "heading": "Make a quiet moment your own.",
+            "text": "A practical handheld format brings a dedicated massage step to your body-care routine. Discover the controls on the handle and follow the instructions supplied with your chosen device.",
+            "benefits": "Handheld design | Guide the device yourself.\nHandle controls | Access the controls while holding the tool.\nAt-home ritual | Use only the contact parts and areas specified in the manual."
+          }
+        },
+        "s16": {
+          "type": "story",
+          "settings": {
+            "product": "4l-mini-beauty-fridge-with-led-mirror-quiet-cosmetic-cooler-for-skincare-makeup-food-drinks-perfect-gift-for-women",
+            "heading": "A beauty corner made just for you.",
+            "text": "Create a more organised space for getting ready with a compact fridge and LED mirror in one vanity design. Store only products whose labels permit the appliance’s storage conditions.",
+            "benefits": "Two-in-one vanity design | A compact fridge with an LED mirror.\nDedicated storage | Keep suitable products together.\nColour choice | Compare white and rose options."
+          }
+        },
+        "s17": {
+          "type": "story",
+          "settings": {
+            "product": "32mm-automatic-hair-curler",
+            "heading": "Beautiful movement, section by section.",
+            "text": "Discover an automatic rotating 32 mm barrel that takes each section through the curling step, without manually winding it around a wand. Style clean, dry hair as directed.",
+            "benefits": "32 mm barrel | A dedicated size for creating curls.\nAutomatic rotation | Guide sections into the tool as instructed.\nUK plug | A mains-powered styling format for home use."
+          }
+        },
+        "s18": {
+          "type": "story",
+          "settings": {
+            "product": "rechargeable-electric-nail-drill",
+            "heading": "Your manicure, your finishing touch.",
+            "text": "Give your at-home manicure a dedicated tool for careful nail shaping. Adjustable speed and included bit options let you choose the appropriate configuration and work gradually.",
+            "benefits": "Adjustable speed | Start at the setting recommended for the task.\nBit options | Compare the included attachments.\nUSB charging | Rechargeable, cordless design."
+          }
+        },
+        "s19": {
+          "type": "story",
+          "settings": {
+            "product": "wireless-led-teeth-whitening-kit",
+            "heading": "A more considered smile-care routine.",
+            "text": "Explore a blue LED mouthpiece and compare the available kit labels. Check the exact components and whitening product ingredients, and seek dental advice if you are unsure about suitability.",
+            "benefits": "Blue LED mouthpiece | A dedicated kit format.\nChoice of configurations | Compare the available labels before ordering.\nInformed choice | Confirm included components and any gel concentration."
+          }
+        },
+        "s20": {
+          "type": "story",
+          "settings": {
+            "product": "adjustable-posture-brace",
+            "heading": "Find a fit that feels right for you.",
+            "text": "Discover an adjustable upper-back brace designed as a physical reminder to notice your posture. Choose your size and adjust the straps around comfort rather than expecting permanent correction.",
+            "benefits": "Adjustable straps | Choose a comfortable fit.\nDiscreet format | Designed to sit under clothing.\nSize choice | Compare S, M and L using the measurements."
+          }
+        },
+        "s21": {
+          "type": "story",
+          "settings": {
+            "product": "rechargeable-electric-foot-file",
+            "heading": "A smoother finishing touch for your feet.",
+            "text": "Discover a powered roller foot file for dry, hard skin, with a cordless format that fits into an at-home pedicure. Use gently and only on suitable skin.",
+            "benefits": "Powered roller | Designed for dry, hard skin on the feet.\nCordless design | Recharge between uses.\nChoice of colours | Explore black, white and pink."
+          }
+        },
+        "s22": {
+          "type": "story",
+          "settings": {
+            "product": "ems-sonic-facial-massager-led",
+            "heading": "Discover a more versatile facial ritual.",
+            "text": "Combine a hands-on facial-care step with a device listing EMS, sonic vibration and LED functions. Compare the pink and white options and confirm the exact mode guidance before use.",
+            "benefits": "Multiple functions | EMS, vibration and LED are listed.\nHandheld design | A tool for guided facial care.\nColour choice | Available in pink or white."
+          }
+        },
+        "s23": {
+          "type": "story",
+          "settings": {
+            "product": "electric-guasha-cupping-body-massager",
+            "heading": "Give body care a more tactile touch.",
+            "text": "Explore a handheld electric gua sha and cupping format for the moments you set aside at home. Compare the three numbered styles and check which functions and contact parts each includes.",
+            "benefits": "Handheld body-care format | A dedicated electric tool.\nThree style options | Compare configurations.\nGuided use | Follow the instructions for contact and suitable areas."
+          }
+        },
+        "s24": {
+          "type": "story",
+          "settings": {
+            "product": "facial-cream-jar",
+            "heading": "The finishing touch to a considered skincare routine.",
+            "text": "A classic jar of topical face cream for the moment after cleansing. Check the complete ingredient list, concentration where relevant and packaging directions before making it part of your ritual.",
+            "benefits": "Topical face cream | A familiar skincare format.\nJar packaging | A dressing-table addition.\nIngredient-led choice | Confirm the formula and suitability before use."
+          }
+        },
+        "s25": {
+          "type": "story",
+          "settings": {
+            "product": "ice-face-roller",
+            "heading": "A little pause in your facial ritual.",
+            "text": "Discover single rollers and selected multi-piece sets for your facial-care routine. Choose the shape and colour you prefer and check the cooling guidance for your exact item.",
+            "benefits": "Roller and set options | Choose from single or multi-piece configurations.\nGua sha option | A separate board is also available.\nPersonal choice | Compare colours and included pieces."
+          }
+        },
+        "s26": {
+          "type": "story",
+          "settings": {
+            "product": "electric-straightening-brush",
+            "heading": "Ready for your day, your way.",
+            "text": "Discover a heated brush that brings styling and a familiar brushing format together. Check the exact plug, temperature range and hair preparation instructions for the supplied model.",
+            "benefits": "Heated brushing format | A dedicated at-home styling tool.\nBlack finish | A simple addition to your styling collection.\nGuided technique | Follow the model’s hair and temperature instructions."
+          }
+        },
+        "s27": {
+          "type": "story",
+          "settings": {
+            "product": "retractable-detangling-hair-comb",
+            "heading": "A beauty essential that goes wherever you do.",
+            "text": "Keep a compact detangling comb close at hand. Fold-away teeth make it a neat choice for your handbag or travel kit, with a design suitable for wet or dry hair.",
+            "benefits": "Retractable teeth | Fold away when not in use.\nTravel-friendly format | A compact everyday accessory.\nWet or dry hair | Detangle carefully, working from the ends."
+          }
+        },
+        "s28": {
+          "type": "story",
+          "settings": {
+            "product": "heated-neck-massager-interchangeable-heads",
+            "heading": "Make a little room to unwind.",
+            "text": "Give your neck and shoulders a dedicated massage tool with interchangeable heads. Compare the supplied parts and follow the guide for fitting, heat settings and suitable use.",
+            "benefits": "Interchangeable heads | Explore the included options.\nNeck and shoulder design | A dedicated body-care format.\nHeat setting | Use as described for the selected model."
+          }
+        },
+        "s29": {
+          "type": "story",
+          "settings": {
+            "product": "led-uv-nail-lamp",
+            "heading": "Give your gel manicure a moment of its own.",
+            "text": "Discover a compact LED/UV nail lamp designed for compatible gel polish. Fit one hand or foot at a time and follow the curing guidance for your chosen polish.",
+            "benefits": "LED/UV format | For compatible gel polish.\nUSB power | A practical power connection.\nOne hand or foot | A dedicated curing space."
+          }
+        },
+        "s30": {
+          "type": "story",
+          "settings": {
+            "product": "under-eye-patches",
+            "heading": "A little extra time for your eye-care ritual.",
+            "text": "Choose an apply-and-pause step for your morning or evening skincare moment. Explore the Avocado and Gold styles and available pack sizes, following the time stated on the packaging.",
+            "benefits": "Style choice | Avocado, Gold or selected mixed packs.\nPack options | Choose one or two packs.\nSimple ritual | Apply and remove as directed."
+          }
+        },
+        "s31": {
+          "type": "story",
+          "settings": {
+            "product": "automatic-ceramic-hair-curler",
+            "heading": "Make movement part of your everyday style.",
+            "text": "Explore an automatic ceramic curling tool for at-home styling. Check the selected model’s preparation, temperature and release instructions to create your preferred look.",
+            "benefits": "Automatic curling format | A dedicated styling mechanism.\nCeramic design | A ceramic styling tool.\nGuided styling | Check section size, settings and release instructions."
+          }
+        },
+        "s32": {
+          "type": "story",
+          "settings": {
+            "product": "double-sided-facial-cleansing-brush",
+            "heading": "Two textures, one beautiful cleansing ritual.",
+            "text": "Bring a little versatility to your cleansing step with soft bristles on one side and silicone on the other. Pair it with your usual cleanser and use a gentle touch.",
+            "benefits": "Dual-sided design | Soft bristles and silicone in one brush.\nYour usual cleanser | No dedicated cleanser is required by the listed design.\nColour choice | Choose blue or pink."
+          }
+        },
+        "s33": {
+          "type": "story",
+          "settings": {
+            "product": "zip-up-waist-trainer-vest",
+            "heading": "Comfort begins with the right fit.",
+            "text": "Discover a front-zip compression vest designed for a close fit. Compare the measurements and choose the size that feels comfortable, without expecting changes to body shape.",
+            "benefits": "Front zip | Convenient fastening.\nSize range | Compare S through XXL.\nCare guidance | Hand wash and air dry as directed."
+          }
+        },
+        "s34": {
+          "type": "story",
+          "settings": {
+            "product": "laikou-sculpt-lift-body-cream",
+            "heading": "Turn everyday body care into your own ritual.",
+            "text": "Discover a topical body cream in a tube, with single and multipack options to compare. Check the ingredient list, pack contents and directions before adding it to your routine.",
+            "benefits": "Tube format | A practical topical product.\nPack choice | Compare the listed options.\nInformed skincare | Check ingredients and application directions."
+          }
+        },
+        "s35": {
+          "type": "story",
+          "settings": {
+            "product": "collagen-eye-cream",
+            "heading": "Give your eye area a little dedicated care.",
+            "text": "Make room for a gentle application step with a collagen eye cream in a 50 g jar. Pat around the eye area as directed, avoiding direct contact with the eyes.",
+            "benefits": "Collagen ingredient | A listed ingredient in the formula.\nEye-area format | Designed for the surrounding skin.\n50 g jar | A dedicated addition to your skincare collection."
+          }
+        },
+        "s36": {
+          "type": "story",
+          "settings": {
+            "product": "cordless-massage-gun-42-heads",
+            "heading": "Choose the massage setup that suits you.",
+            "text": "Choose a grey or white cordless massage gun, then check the selected configuration, included attachments and dispatch location."
+          }
+        },
+        "s37": {
+          "type": "story",
+          "settings": {
+            "product": "adjustable-massage-gun",
+            "heading": "Find your own moment to unwind.",
+            "text": "Discover a rechargeable percussion massager with 30 speed settings and interchangeable heads. Choose the recommended attachment and start at the lowest suitable setting.",
+            "benefits": "30 speed settings | Adjust within the supplied guidance.\nInterchangeable heads | Choose an attachment for the intended area.\nCordless convenience | Recharge between uses."
+          }
+        },
+        "s38": {
+          "type": "story",
+          "settings": {
+            "product": "collagen-peptide-face-cream",
+            "heading": "Finish your skincare ritual with intention.",
+            "text": "Discover a leave-on cream with listed collagen and peptides, designed for a familiar after-cleansing step. Compare the two version labels and follow the packaging directions.",
+            "benefits": "Collagen and peptides | Listed ingredients in the cream.\nLeave-on format | A finishing skincare step.\nTwo versions | Compare the available options."
+          }
+        },
+        "s39": {
+          "type": "story",
+          "settings": {
+            "product": "scalp-care-serum",
+            "heading": "Give your hair routine attention from the roots.",
+            "text": "Discover a 60 ml boxed topical scalp serum for a dedicated haircare step. Check the full ingredients and whether the supplied formula should be rinsed out or left in.",
+            "benefits": "Scalp-care format | A topical serum.\n60 ml option | A boxed configuration.\nGuided application | Follow the exact packaging directions."
+          }
+        },
+        "s40": {
+          "type": "story",
+          "settings": {
+            "product": "rosemary-hair-oil",
+            "heading": "Bring a little luxury to your haircare ritual.",
+            "text": "Discover a leave-in rosemary hair oil for the scalp or lengths. Add a small, considered application step to your routine and choose the bottle quantity that suits you.",
+            "benefits": "Rosemary ingredient | A listed ingredient in the oil.\nLeave-in format | Apply as directed to the scalp or lengths.\nBottle choice | Compare packs of one, two, three or five."
+          }
+        },
+        "s41": {
+          "type": "story",
+          "settings": {
+            "product": "collagen-keratin-hair-mask",
+            "heading": "Make wash day feel like time for yourself.",
+            "text": "Discover a rinse-out hair mask with listed collagen and keratin for the step between shampoo and styling. Apply through the mid-lengths and ends, then rinse as directed.",
+            "benefits": "Collagen and keratin | Listed ingredients in the mask.\nRinse-out format | A dedicated wash-day step.\nPack choice | Compare one, two or three packs."
+          }
+        },
+        "s42": {
+          "type": "story",
+          "settings": {
+            "product": "n7-neck-shoulder-massager",
+            "heading": "Leave a little space in your day to unwind.",
+            "text": "Discover the N7’s kneading-style neck and shoulder massage format, designed for your at-home routine. Settle into a comfortable position and follow the supplied operating guidance.",
+            "benefits": "Kneading-style massage | A dedicated contact format.\nNeck and shoulder design | For the areas specified in its guide.\nDistinctive green finish | An individual addition to your body-care collection."
+          }
+        },
+        "s43": {
+          "type": "story",
+          "settings": {
+            "product": "cordless-vibrating-knee-massager",
+            "heading": "A hands-free moment of care.",
+            "text": "Explore a rechargeable wrap-around knee massager with vibration and secure fastening. Check the fit and suitability guidance before selecting your setting.",
+            "benefits": "Wrap-around fit | Secure as directed around the knee.\nVibration function | Choose the appropriate setting.\nRechargeable design | Cordless use after charging."
+          }
+        },
+        "s44": {
+          "type": "story",
+          "settings": {
+            "product": "electric-neck-shoulder-massager",
+            "heading": "Pause, settle in and take your time.",
+            "text": "Discover a wearable massage format that rests over your shoulders, leaving your hands free. Choose a suitable setting and follow the instructions for positioning and duration.",
+            "benefits": "Wearable format | Designed to rest over the shoulders.\nHands-free use | No need to hold the device throughout the session.\nAdjustable settings | Choose within the supplied guidance."
+          }
+        },
+        "s45": {
+          "type": "story",
+          "settings": {
+            "product": "led-scalp-massage-comb",
+            "heading": "Bring your scalp-care moments together.",
+            "text": "Explore a rechargeable comb-format scalp massager combining vibration and LED settings. Glide the device as instructed for a dedicated at-home haircare step.",
+            "benefits": "Comb-format head | Designed for scalp massage.\nVibration and LED | Two listed setting types.\nCordless design | Rechargeable for convenient use."
+          }
+        },
+        "s46": {
+          "type": "story",
+          "settings": {
+            "product": "green-tea-clay-mask-stick",
+            "heading": "A simpler, tidier masking ritual.",
+            "text": "Discover a twist-up clay mask with listed green tea ingredients. Apply as directed, leave on for the stated time and rinse away to complete your skincare step.",
+            "benefits": "Twist-up stick | A practical application format.\nGreen tea and clay | Listed ingredients in the mask.\nWash-off ritual | Rinse with warm water as directed."
+          }
+        },
+        "s47": {
+          "type": "story",
+          "settings": {
+            "product": "led-face-neck-mask-7-colour",
+            "heading": "Your skincare ritual. From face to neck.",
+            "text": "Your neck deserves a place in your skincare routine, too. Bring both areas into your at-home LED ritual with a dedicated face mask and a separate curved neck piece.",
+            "benefits": "A shape for each area | Two sections shaped for your face and neck.\nIndividual fastening | Position each section as directed in your device guide.\nWhite finish | Both pieces come without a retail box.",
+            "note": "Follow the supplied fit, eye-protection, photosensitivity, session-duration and cleaning instructions. Stop use if your eyes or skin feel uncomfortable."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33",
+        "s34",
+        "s35",
+        "s36",
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42",
+        "s43",
+        "s44",
+        "s45",
+        "s46",
+        "s47"
+      ],
+      "settings": {}
+    },
+    "recent": {
+      "type": "pp-recent",
+      "settings": {
+        "saved": "Saved for later",
+        "seen": "Recently viewed"
       }
     }
   },
   "order": [
     "main",
+    "led",
+    "story",
     "faq",
     "recommendations",
+    "recent",
     "newsletter"
   ]
 }

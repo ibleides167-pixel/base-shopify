@@ -1,0 +1,43 @@
+{%- comment -%} A short story for each product. Only the block that matches the current product is shown. {%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- if product != blank and block.settings.product.id == product.id -%}
+  {%- assign photo = product.images[1] | default: product.featured_image -%}
+  <section class="pp-story" {{ block.shopify_attributes }}>
+    <div class="page-width pp-story__grid">
+      {%- if photo != blank -%}<div class="pp-story__photo"><img src="{{ photo | image_url: width: 1000 }}" srcset="{{ photo | image_url: width: 500 }} 500w, {{ photo | image_url: width: 1000 }} 1000w" sizes="(max-width: 760px) 100vw, 44vw" alt="{{ photo.alt | default: product.title | escape }}" width="1000" height="1000" loading="lazy"></div>{%- endif -%}
+      <div class="pp-story__copy">
+        <h2>{{ block.settings.heading | escape }}</h2>
+        <p>{{ block.settings.text | escape }}</p>
+        {%- if block.settings.benefits != blank -%}
+          <ul>
+            {%- assign lines = block.settings.benefits | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}{%- assign b = line | strip | split: '|' -%}{%- if b.size == 2 -%}<li><strong>{{ b[0] | strip | escape }}</strong><span>{{ b[1] | strip | escape }}</span></li>{%- endif -%}{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if block.settings.note != blank -%}<p class="pp-story__note">{{ block.settings.note | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </section>
+  {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{% schema %}
+{
+  "name": "Product stories",
+  "max_blocks": 50,
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "benefits", "label": "Benefits", "info": "One per line: Title | detail" },
+        { "type": "textarea", "id": "note", "label": "Note" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product stories" }]
+}
+{% endschema %}
