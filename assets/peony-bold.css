@@ -171,3 +171,29 @@ section.newsletter{background:#fff;padding:var(--breath) 0}
 @media(max-width:760px){.grid.products.pp-row>*{flex-basis:56%}}
 @media(min-width:761px) and (max-width:1000px){.pp-campaign .pp-lead{max-width:27ch}}
 @media(max-width:760px) and (max-height:720px){.pp-campaign picture{max-height:40svh}.pp-campaign .pp-copy{padding-top:18px}}
+
+/* Banner: actions and highlights */
+.pp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+.pp-copy .pp-actions .btn{gap:12px}
+.pp-actions .btn strong{font-weight:700;padding-left:12px;border-left:1px solid #ffffff66}
+.pp-actions .pp-link{color:var(--green);font-weight:600;padding:10px 0}
+.pp-points{list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin:28px 0 0;padding:14px 0;background:#ffffffd9;border-radius:14px;width:fit-content;max-width:100%}
+.pp-points li{display:flex;align-items:center;gap:10px;padding:2px 18px;font-size:13px;line-height:1.35;color:var(--muted)}
+.pp-points li+li{border-left:1px solid #d9bcc5}
+.pp-points strong{display:block;color:var(--ink);font-weight:700}
+.pp-points svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--green);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:761px) and (max-width:1100px){.pp-actions .pp-link{display:none}.pp-points{grid-template-columns:auto}.pp-points li{padding:6px 18px}.pp-points li+li{border-left:0}}
+@media(max-width:760px){
+ .pp-actions{justify-content:center;gap:4px 24px}
+ .pp-actions .btn{width:100%}
+ .pp-points{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;padding:14px 0;background:#fff;border:1px solid var(--line)}
+ .pp-points li{flex-direction:column;gap:6px;padding:0 8px;text-align:center;font-size:12px}
+}
+
+/* Tighter rhythm between white sections, cleaner links and logo */
+.shopify-section:has(>.pp-spread)+.shopify-section>.vk-pfaq{padding-top:0}
+.shopify-section:has(>.pp-set)+.shopify-section>.pp-spread{padding-top:8px}
+.shopify-section:has(>.pp-welcome)+.shopify-section>.newsletter{padding-top:clamp(36px,3.6vw,56px)}
+.pp-head .pp-link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.pp-head .pp-link span{text-decoration:none}
+.site-logo img{filter:brightness(1.05)}

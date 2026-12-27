@@ -7,12 +7,21 @@
       <p class="pp-label">{{ s.eyebrow | escape }}</p>
       <h1>{{ s.heading | escape }}<em>{{ section.settings.accent | escape }}</em></h1>
       <p class="pp-lead">{{ s.text | escape }}</p>
-      <a class="btn" href="{{ pick.url | default: s.button_link }}">{{ s.button_label | escape }} <span aria-hidden="true">→</span></a>
-      {% if pick.available and section.settings.show_price %}<p class="pp-price">{% if pick.price_varies %}From {% endif %}<strong>{{ pick.price | money }}</strong></p>{% endif %}
+      <div class="pp-actions">
+        <a class="btn" href="{{ pick.url | default: s.button_link }}">{{ s.button_label | escape }}{% if pick.available and section.settings.show_price %} <strong>{% if pick.price_varies %}From {% endif %}{{ pick.price | money }}</strong>{% endif %}</a>
+        {% if section.settings.more_label != blank and section.settings.more_link != blank %}<a class="pp-link" href="{{ section.settings.more_link }}">{{ section.settings.more_label | escape }}</a>{% endif %}
+      </div>
+      {% if section.settings.point_1 != blank or section.settings.point_2 != blank or section.settings.point_3 != blank %}
+      <ul class="pp-points">
+        {% if section.settings.point_1 != blank %}<li>{% render 'icon', name: 'truck' %}<span><strong>{{ section.settings.point_1 | escape }}</strong>{{ section.settings.note_1 | escape }}</span></li>{% endif %}
+        {% if section.settings.point_2 != blank %}<li>{% render 'icon', name: 'shield' %}<span><strong>{{ section.settings.point_2 | escape }}</strong>{{ section.settings.note_2 | escape }}</span></li>{% endif %}
+        {% if section.settings.point_3 != blank %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13.5h5L10 21l8-11h-5.5z"/></svg><span><strong>{{ section.settings.point_3 | escape }}</strong>{{ section.settings.note_3 | escape }}</span></li>{% endif %}
+      </ul>
+      {% endif %}
     </div>
     <picture>
-      {% if s.image_mobile != blank %}<source media="(max-width: 760px)" srcset="{{ s.image_mobile | image_url: width: 850 }}">{% endif %}
-      {% if visual != blank %}{{ visual | image_url: width: 1600 | image_tag: widths: '420,600,800,1000,1200,1600', sizes: '(max-width: 760px) 100vw, 54vw', fetchpriority: 'high', loading: 'eager', alt: s.alt }}{% endif %}
+      {% if s.image_mobile != blank %}<source media="(max-width: 760px)" srcset="{{ s.image_mobile | image_url: width: 600 }} 600w, {{ s.image_mobile | image_url: width: 850 }} 850w, {{ s.image_mobile | image_url: width: 1120 }} 1120w" sizes="100vw">{% endif %}
+      {% if visual != blank %}{{ visual | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: s.alt }}{% endif %}
     </picture>
   </section>
 {% else %}
@@ -109,7 +118,16 @@
       "id": "show_price",
       "label": "Show the featured product's price",
       "default": true
-    }
+    },
+    { "type": "text", "id": "more_label", "label": "Second link label" },
+    { "type": "url", "id": "more_link", "label": "Second link" },
+    { "type": "header", "content": "Highlights", "info": "Only state terms that match your published policies." },
+    { "type": "text", "id": "point_1", "label": "Delivery highlight" },
+    { "type": "text", "id": "note_1", "label": "Delivery detail" },
+    { "type": "text", "id": "point_2", "label": "Warranty highlight" },
+    { "type": "text", "id": "note_2", "label": "Warranty detail" },
+    { "type": "text", "id": "point_3", "label": "Product highlight" },
+    { "type": "text", "id": "note_3", "label": "Product detail" }
   ],
   "blocks": [
     {
