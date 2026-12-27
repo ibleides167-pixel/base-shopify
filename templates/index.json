@@ -242,7 +242,10 @@
           "rechargeable-led-face-mask",
           "hot-cold-ems-facial-massager",
           "3-in-1-heated-round-styling-brush"
-        ]
+        ],
+        "offer_percent": 15,
+        "offer_min": 3,
+        "offer_start": "2027-01-01T00:00:00-04:00"
       }
     }
   },

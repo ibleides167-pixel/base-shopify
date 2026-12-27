@@ -1,6 +1,7 @@
 {%- comment -%}
   Build your set: tick the devices, see the plain total, add them together.
-  No discount is implied. If you create one in Discounts, it applies in the cart.
+  The offer is display only: it must match an automatic discount in Discounts,
+  with the same percentage, products, quantity and start date.
 {%- endcomment -%}
 {%- liquid
   assign ready = 0
@@ -19,7 +20,7 @@
     <h2 class="section-title">{{ section.settings.title | escape }}</h2>
     <p>{{ section.settings.text | escape }}</p>
   </div>
-  <div class="pp-set__box" data-set>
+  <div class="pp-set__box" data-set data-percent="{{ section.settings.offer_percent }}" data-min="{{ section.settings.offer_min }}" data-start="{{ section.settings.offer_start | escape }}">
     {%- for p in section.settings.picks -%}
       {%- if p.available -%}
         {%- assign v = p.selected_or_first_available_variant -%}
@@ -39,7 +40,7 @@
       {%- endif -%}
     {%- endfor -%}
     <div class="pp-set__foot">
-      <p>Total <strong data-set-total aria-live="polite">{{ sum | money }}</strong></p>
+      <p aria-live="polite">Total <s data-set-was hidden></s> <strong data-set-total>{{ sum | money }}</strong><small data-set-offer hidden></small></p>
       <button class="btn" type="button" data-set-add>Add <span data-set-count>{{ ready }}</span> to cart</button>
     </div>
   </div>
@@ -54,13 +55,23 @@
       return {id:o?o.value:p.dataset.id,cents:Number(o?o.dataset.cents:p.dataset.cents)};
     });
   }
+  /* Offer: only from its start date, and only when enough items are ticked. */
+  var pct=Number(box.dataset.percent)||0,min=Number(box.dataset.min)||2,start=Date.parse(box.dataset.start);
+  var live=pct>0&&!isNaN(start)&&Date.now()>=start;
+  function total(){
+    var c=chosen(),sum=c.reduce(function(a,x){return a+x.cents},0),on=live&&c.length>=min;
+    var was=box.querySelector("[data-set-was]"),note=box.querySelector("[data-set-offer]");
+    was.hidden=!on;was.textContent=on?PeonyCart.money(sum):"";
+    note.hidden=!live;note.textContent=on?pct+"% off applied in your cart":"Choose "+min+" to save "+pct+"%";
+    box.querySelector("[data-set-total]").textContent=PeonyCart.money(on?sum-Math.round(sum*pct/100):sum);
+    box.querySelector("[data-set-count]").textContent=c.length;
+    btn.disabled=!c.length;
+  }
+  if(live)window.addEventListener("load",function(){if(window.PeonyCart)total()});
   box.addEventListener('change',function(e){
     if(!window.PeonyCart) return;
     if(e.target.matches('[data-set-variant]')){var o=e.target.options[e.target.selectedIndex];e.target.parentNode.querySelector('[data-set-price]').textContent=PeonyCart.money(Number(o.dataset.cents))}
-    var c=chosen();
-    box.querySelector('[data-set-total]').textContent=PeonyCart.money(c.reduce(function(a,x){return a+x.cents},0));
-    box.querySelector('[data-set-count]').textContent=c.length;
-    btn.disabled=!c.length;
+    total();
   });
   btn.addEventListener('click',function(){
     if(!window.PeonyCart) return;
@@ -77,7 +88,11 @@
     { "type": "text", "id": "label", "label": "Small label" },
     { "type": "text", "id": "title", "label": "Heading", "default": "Build your set" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "product_list", "id": "picks", "label": "Products (2 to 4)", "limit": 4 }
+    { "type": "product_list", "id": "picks", "label": "Products (2 to 4)", "limit": 4 },
+    { "type": "header", "content": "Offer", "info": "Display only. Create the same automatic discount in Discounts first. Set the percentage to 0 to hide it." },
+    { "type": "range", "id": "offer_percent", "label": "Percentage off", "min": 0, "max": 50, "step": 5, "unit": "%", "default": 0 },
+    { "type": "range", "id": "offer_min", "label": "Items needed", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "text", "id": "offer_start", "label": "Start date and time", "info": "Example: 2027-01-01T00:00:00-04:00" }
   ],
   "presets": [{ "name": "Build your set" }]
 }
