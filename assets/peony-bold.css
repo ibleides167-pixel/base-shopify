@@ -196,7 +196,6 @@ section.newsletter{background:#fff;padding:var(--breath) 0}
 .shopify-section:has(>.pp-welcome)+.shopify-section>.newsletter{padding-top:clamp(36px,3.6vw,56px)}
 .pp-head .pp-link{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
 .pp-head .pp-link span{text-decoration:none}
-.site-logo img{filter:brightness(1.05)}
 
 /* Banner: larger type on desktop; title, photo, then details on mobile */
 @media(min-width:761px){
