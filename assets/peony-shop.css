@@ -148,3 +148,5 @@
 .cd .cd-upsell h3{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
 .product-card:not(:has(.card-buy)) .card-content{align-content:flex-start}
 .pp-set__item small,.biw__opt{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.pdp-delivery{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:15px;font-weight:500;color:var(--ink)}
+.pdp-delivery svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--rose);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}

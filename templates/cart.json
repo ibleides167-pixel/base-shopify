@@ -13,7 +13,13 @@
       "type": "main-cart",
       "settings": {
         "heading": "Complete your routine",
-        "collection": "beauty-tech-picks"
+        "collection": "beauty-tech-picks",
+        "products": [
+          "green-tea-clay-mask-stick",
+          "double-sided-facial-cleansing-brush",
+          "rosemary-hair-oil",
+          "collagen-eye-cream"
+        ]
       }
     }
   },

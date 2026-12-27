@@ -35,11 +35,12 @@
       </aside>
     </form>
   {%- endif -%}
-  {%- assign recs = section.settings.collection -%}
-  {%- if recs != blank and recs.products.size > 0 -%}
+  {%- assign recs = section.settings.products -%}
+  {%- if recs == blank or recs.count == 0 -%}{%- assign recs = section.settings.collection.products -%}{%- endif -%}
+  {%- if recs.size > 0 or recs.count > 0 -%}
     {%- assign shown = 0 -%}
     {%- capture cards -%}
-      {%- for p in recs.products -%}
+      {%- for p in recs -%}
         {%- assign in_cart = false -%}
         {%- for item in cart.items -%}{%- if item.product_id == p.id -%}{%- assign in_cart = true -%}{%- endif -%}{%- endfor -%}
         {%- if in_cart == false and p.available and shown < 4 -%}{%- render 'product-card', product: p -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
@@ -57,4 +58,4 @@
   form.addEventListener('change',function(e){if(e.target.matches('[data-cart-qty]')){update.hidden=false;form.requestSubmit?form.requestSubmit(update):update.click()}});
 })();
 </script>
-{% schema %}{"name":"Main cart","settings":[{"type":"header","content":"Suggestions"},{"type":"text","id":"heading","label":"Heading","default":"Complete your routine"},{"type":"collection","id":"collection","label":"Collection"}]}{% endschema %}
+{% schema %}{"name":"Main cart","settings":[{"type":"header","content":"Suggestions"},{"type":"text","id":"heading","label":"Heading","default":"Complete your routine"},{"type":"product_list","id":"products","label":"Products (low-cost add-ons work best)","limit":4},{"type":"collection","id":"collection","label":"Collection (used when no products are picked)"}]}{% endschema %}

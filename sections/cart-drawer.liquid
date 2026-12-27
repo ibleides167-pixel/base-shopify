@@ -1,4 +1,5 @@
-{%- assign upsell = section.settings.upsell_collection -%}
+{%- assign upsell = section.settings.upsell_products -%}
+{%- if upsell == blank or upsell.count == 0 -%}{%- assign upsell = section.settings.upsell_collection.products -%}{%- endif -%}
 <style>
 .cd-overlay{position:fixed;inset:0;background:rgba(44,25,35,.45);z-index:60;opacity:0;transition:opacity .3s ease}
 .cd-overlay.is-on{opacity:1}
@@ -63,10 +64,10 @@ body.cd-lock{overflow:hidden}
     <div class="cd-bar"><span data-cd-bar></span></div>
   </div>
   <div class="cd-items" data-cd-items><div class="cd-empty">Your cart is empty.<br><a class="pp-link" href="{{ routes.all_products_collection_url }}">Shop all</a></div></div>
-  {%- if upsell != blank -%}
+  {%- if upsell.size > 0 or upsell.count > 0 -%}
     <div class="cd-upsell">
       <h3>{{ section.settings.upsell_heading }}</h3>
-      {%- for p in upsell.products limit: 4 -%}
+      {%- for p in upsell limit: 4 -%}
         {%- assign uv = p.selected_or_first_available_variant -%}
         {%- if uv.available -%}
           <div class="cd-up" data-up-id="{{ uv.id }}">
@@ -210,4 +211,4 @@ body.cd-lock{overflow:hidden}
   load();
 })();
 </script>
-{% schema %}{"name":"Cart drawer","settings":[{"type":"header","content":"Progress bar"},{"type":"paragraph","content":"Only switch this on once a matching automatic discount exists in Discounts. Promising a reward the checkout will not apply is a false claim."},{"type":"checkbox","id":"progress_enabled","label":"Show progress bar","default":false},{"type":"number","id":"threshold","label":"Spend threshold (GBP)","default":80},{"type":"text","id":"reward","label":"Reward wording","default":"10% off your order"},{"type":"header","content":"Upsells"},{"type":"text","id":"upsell_heading","label":"Heading","default":"Complete your routine"},{"type":"collection","id":"upsell_collection","label":"Collection"}]}{% endschema %}
+{% schema %}{"name":"Cart drawer","settings":[{"type":"header","content":"Progress bar"},{"type":"paragraph","content":"Only switch this on once a matching automatic discount exists in Discounts. Promising a reward the checkout will not apply is a false claim."},{"type":"checkbox","id":"progress_enabled","label":"Show progress bar","default":false},{"type":"number","id":"threshold","label":"Spend threshold (GBP)","default":80},{"type":"text","id":"reward","label":"Reward wording","default":"10% off your order"},{"type":"header","content":"Upsells"},{"type":"text","id":"upsell_heading","label":"Heading","default":"Complete your routine"},{"type":"product_list","id":"upsell_products","label":"Products (low-cost add-ons work best)","limit":4},{"type":"collection","id":"upsell_collection","label":"Collection (used when no products are picked)"}]}{% endschema %}

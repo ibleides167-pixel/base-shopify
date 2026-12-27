@@ -26,7 +26,13 @@
         "progress_enabled": false,
         "threshold": 80,
         "upsell_heading": "Complete your routine",
-        "upsell_collection": "beauty-tech-picks"
+        "upsell_collection": "beauty-tech-picks",
+        "upsell_products": [
+          "green-tea-clay-mask-stick",
+          "double-sided-facial-cleansing-brush",
+          "rosemary-hair-oil",
+          "collagen-eye-cream"
+        ]
       }
     }
   },
