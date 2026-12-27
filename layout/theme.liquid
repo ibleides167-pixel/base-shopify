@@ -5,7 +5,7 @@
   <link rel="canonical" href="{{ canonical_url }}">
   {%- assign shop_slug = shop.name | handleize | remove: 'amp-' -%}
   {%- assign title_slug = page_title | handleize | remove: 'amp-' -%}
-  <title>{{ page_title | strip | escape }}{% unless title_slug contains shop_slug %} - {{ shop.name | strip }}{% endunless %}</title>
+  <title>{{ page_title | strip | escape_once }}{% unless title_slug contains shop_slug %} - {{ shop.name | strip }}{% endunless %}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   {% render 'pp-meta' %}
   {%- if settings.favicon != blank -%}<link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
