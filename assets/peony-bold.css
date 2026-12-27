@@ -235,3 +235,8 @@ section.newsletter{background:#fff;padding:var(--breath) 0}
 .pp-top .pp-ticker__view:focus-within .pp-ticker__track{animation-play-state:running!important}
 .pp-top .pp-ticker__view:has(:focus-visible) .pp-ticker__track,.pp-top.is-paused .pp-ticker__view .pp-ticker__track{animation-play-state:paused!important}
 @media(hover:hover){.pp-top .pp-ticker__view:hover .pp-ticker__track{animation-play-state:paused!important}}
+
+/* The pause button is hidden from view and appears only when reached with the keyboard */
+.pp-ticker.pp-top{position:relative}
+.pp-ticker.pp-top>button{position:absolute;top:0;right:0;z-index:1}
+.pp-ticker.pp-top>button:not(:focus-visible){width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
