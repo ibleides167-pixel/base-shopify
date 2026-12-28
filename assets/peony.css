@@ -1,5 +1,5 @@
 /* Peony & Pulse | editorial storefront */
-:root{--ink:#2c1923;--green:#542237;--white:#fff;--muted:#69545d;--line:#eddfe3;--sand:#f1e1e3;--cream:#fcf2f4;--rose:#945064;--page:1344px;--gutter:max(16px,4.5vw);--breath:clamp(44px,5.2vw,88px)}
+:root{--ink:#241019;--green:#d81b76;--white:#fff;--muted:#7a5866;--line:#f6dce8;--sand:#fbd9e8;--cream:#feedf4;--rose:#c0186a;--page:1344px;--gutter:max(16px,4.5vw);--breath:clamp(44px,5.2vw,88px)}
 body{background:var(--white);font-size:16px;line-height:1.55}
 body :focus-visible{outline:3px solid #bd5273;outline-offset:4px}
 .page-width{width:min(calc(100% - 2 * var(--gutter)),var(--page))}
@@ -128,7 +128,7 @@ section.newsletter{background:var(--cream);padding:clamp(42px,4vw,65px) 0}
 .product-form .add-price{margin:0}
 .product-form .shopify-payment-button{margin-top:0}
 .product-form .shopify-payment-button__button{border-radius:40px!important;overflow:hidden}
-.product-form .shopify-payment-button__button--unbranded{background:#2c1923}
+.product-form .shopify-payment-button__button--unbranded{background:var(--ink)}
 .product-info .product-payments{justify-content:center;border-top:none;padding-top:0}
 .product-info .biw__btn{text-align:center}
 .product-info .biw__info{min-width:0;flex:1}
@@ -155,7 +155,7 @@ body:has(.sticky-atc) .pp-foot{padding-bottom:104px}
  .site-header .menu-toggle{padding:0}
  .site-header .site-logo{justify-content:start;padding-left:8px}
  .site-header .site-logo img{width:min(37vw,156px);max-height:32px}
- .site-header .nav.pp-open{position:absolute;display:flex;flex-direction:column;gap:0;left:0;top:100%;width:100%;padding:14px var(--gutter) 24px;max-height:75vh;overflow-y:auto;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 16px 25px #2c192318;font-size:16px}
+ .site-header .nav.pp-open{position:absolute;display:flex;flex-direction:column;gap:0;left:0;top:100%;width:100%;padding:14px var(--gutter) 24px;max-height:75vh;overflow-y:auto;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 16px 25px #24101918;font-size:16px}
  .nav.pp-open>a,.nav.pp-open .nav-item>a{display:block;padding:12px 0;border-top:1px solid var(--line)}
  .nav-item .nav-drop,.nav-item:hover .nav-drop,.nav-item:focus-within .nav-drop{transform:none}
  .pp-copy{padding:34px 4vw}
@@ -278,3 +278,13 @@ body:has(.sticky-atc) .pp-foot{padding-bottom:104px}
  .product-info .vk-benefits{margin-top:8px}
  .pp-label{letter-spacing:.11em}
 }
+
+/* ---- Bellear style: bold headlines (Poppins) ---- */
+.pp-copy h1,.pp-head h2,.section-title,.vk-pfaq .vk-pfaq__title,.cd .cd-head h2,.hero-copy h2,.hero h1,.product-title,.description-content h2,.pp-cats a>span,.pp-process h3,.page-content .rte h2,.pp-signature a{font-weight:700}
+.card-content h3,.product-card h3,.pp-cat-title,.category-card h3{font-weight:600}
+.wordmark{font-weight:700;letter-spacing:.03em}
+
+/* ---- Polish: footer text + offer heading weight on pink ---- */
+.site-footer .footer-links{color:#ffe3f1}
+.site-footer .footer-bottom{color:rgba(255,255,255,.78)}
+.offer-copy h2,.spot__title{font-weight:700}
