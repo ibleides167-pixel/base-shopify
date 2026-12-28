@@ -56,7 +56,7 @@
       {%- else -%}
         <div class="pp-page__parts pp-page__parts--{% if count == 1 or count == 3 %}{{ count }}{% else %}2{% endif %}">
           {%- for part in parts offset: 1 -%}
-            <article class="rte{% if part contains '<table' %} pp-page__wide{% endif %}"><h2{{ part }}</article>
+            <article class="rte{% if part contains '<table' %} pp-page__wide{% endif %}">{{ part | prepend: '<h2' }}</article>
           {%- endfor -%}
         </div>
       {%- endif -%}
