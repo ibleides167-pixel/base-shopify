@@ -3,6 +3,7 @@
   {% paginate collections by 24 %}
     <div class="grid products">
       {% for cat in collections %}
+        {% if cat.handle == 'frontpage' or cat.handle == 'all' or cat.all_products_count == 0 %}{% continue %}{% endif %}
         {% assign cover = cat.image | default: cat.products.first.featured_image %}
         <a href="{{ cat.url }}"><div class="card-media">{% if cover %}{{ cover | image_url: width: 720 | image_tag: widths: '280,480,720', sizes: '(max-width: 760px) 45vw, 22vw', loading: 'lazy', alt: '' }}{% endif %}</div><h2 class="pp-cat-title">{{ cat.title | escape }}</h2></a>
       {% endfor %}

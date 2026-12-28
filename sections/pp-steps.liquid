@@ -1,0 +1,46 @@
+{%- comment -%} What happens after an order. Every line must match the published delivery and returns terms. {%- endcomment -%}
+{%- assign show = true -%}
+{%- if section.settings.page != blank and page.handle != section.settings.page.handle -%}{%- assign show = false -%}{%- endif -%}
+{%- if show and section.blocks.size > 0 -%}
+<section class="pp-steps">
+  <div class="page-width">
+    <h2 class="section-title">{{ section.settings.heading | escape }}</h2>
+    <ol>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <i>{% render 'benefit-icon', name: block.settings.icon %}</i>
+          <div><strong>{{ block.settings.title | escape }}</strong><p>{{ block.settings.text | escape }}</p></div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.label != blank and section.settings.link != blank -%}<a class="pp-link" href="{{ section.settings.link }}">{{ section.settings.label | escape }}</a>{%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "After you order",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "paragraph", "content": "Only state terms that match your published policies." },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "page", "id": "page", "label": "Show only on this page", "info": "Use when the section sits in the general page template." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "box", "options": [
+          { "value": "mail", "label": "Envelope" }, { "value": "box", "label": "Box" }, { "value": "truck", "label": "Van" }, { "value": "home", "label": "Home" },
+          { "value": "swap", "label": "Return" }, { "value": "shield", "label": "Shield" }, { "value": "clock", "label": "Clock" }, { "value": "check", "label": "Tick" }] },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "After you order" }]
+}
+{% endschema %}

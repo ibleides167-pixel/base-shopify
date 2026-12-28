@@ -56,7 +56,7 @@
           <li>
             <div class="card-product">
               <div class="card-product__media">
-                {%- case forloop.index0 | modulo: 3 -%}
+                {%- case forloop.index0 -%}
                   {%- when 0 -%}{{ 'velkrova-product-serum.png' | asset_url | image_tag: loading: 'lazy', class: 'card-product__image' }}
                   {%- when 1 -%}{{ 'velkrova-product-cream.png' | asset_url | image_tag: loading: 'lazy', class: 'card-product__image' }}
                   {%- when 2 -%}{{ 'velkrova-product-pump.png' | asset_url | image_tag: loading: 'lazy', class: 'card-product__image' }}
@@ -143,3 +143,13 @@
   "presets": [{ "name": "t:sections.featured_collection.name" }]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- case forloop.index0 | modulo: 3 -%}"
+  to: "{%- case forloop.index0 -%}"
+  position: 2774..2801
+{% endcomment %}

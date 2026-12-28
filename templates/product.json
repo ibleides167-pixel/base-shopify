@@ -19,7 +19,9 @@
         "delivery_note": "Arrives in 7 to 15 working days",
         "delivery_title": "Free UK delivery",
         "trust_note_1": "We pay the return postage",
-        "trust_note_2": "12 months on main devices"
+        "trust_note_2": "12 months on main devices",
+        "eta_min": 7,
+        "eta_max": 15
       }
     },
     "recommendations": {
@@ -582,12 +584,61 @@
         "saved": "Saved for later",
         "seen": "Recently viewed"
       }
+    },
+    "steps": {
+      "type": "pp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "icon": "mail",
+            "title": "You order",
+            "text": "Your confirmation arrives by email. Keep it handy: it has your order number."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "icon": "box",
+            "title": "We send it",
+            "text": "Orders leave from the UK or overseas, depending on the product. We email you when yours is on its way, with tracking where available."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "icon": "truck",
+            "title": "It arrives",
+            "text": "Usually 7 to 15 working days in total. UK delivery is free on every order."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "icon": "swap",
+            "title": "Changed your mind?",
+            "text": "You have 14 days from delivery to return it. Email us first and we pay the postage."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "From your order to your door",
+        "label": "Delivery and returns in full",
+        "link": "/pages/delivery-returns"
+      }
     }
   },
   "order": [
     "main",
     "led",
     "story",
+    "steps",
     "faq",
     "recommendations",
     "recent",

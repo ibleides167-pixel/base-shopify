@@ -1,7 +1,7 @@
 <section class="cart pp-cart"><div class="page-width">
   <h1 class="section-title">Your cart</h1>
   {%- if cart.item_count == 0 -%}
-    <p>Your cart is empty.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Shop all</a>
+    <div class="pp-cart__empty"><p>Your cart is empty. Where would you like to start?</p>{% render 'pp-cat-links' %}</div>
   {%- else -%}
     <form class="pp-cart__grid" action="{{ routes.cart_url }}" method="post" data-cart-form>
       <div>
@@ -13,7 +13,7 @@
               {%- unless item.product.has_only_default_variant -%}<span class="pp-cart__opt">{{ item.variant.title | escape }}</span>{%- endunless -%}
               {%- for d in item.line_level_discount_allocations -%}<span class="pp-cart__opt">{{ d.discount_application.title | escape }} (&minus;{{ d.amount | money }})</span>{%- endfor -%}
               <div class="pp-cart__controls">
-                <label><span>Quantity</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-cart-qty aria-label="Quantity of {{ item.product.title | escape }}"></label>
+                <div class="pp-qty"><button type="button" data-step="-1" aria-label="One less {{ item.product.title | escape }}">&minus;</button><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-cart-qty aria-label="Quantity of {{ item.product.title | escape }}"><button type="button" data-step="1" aria-label="One more {{ item.product.title | escape }}">+</button></div>
                 <a class="pp-link" href="{{ item.url_to_remove }}" aria-label="Remove {{ item.product.title | escape }}">Remove</a>
               </div>
             </div>
@@ -26,11 +26,13 @@
       </div>
       <aside class="pp-cart__summary" aria-label="Order summary">
         {%- for d in cart.cart_level_discount_applications -%}<p><span>{{ d.title | escape }}</span><span>&minus;{{ d.total_allocated_amount | money }}</span></p>{%- endfor -%}
+        <p><span>UK delivery</span><strong>Free</strong></p>
         <p class="pp-cart__total"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></p>
-        <p class="pp-cart__note">{% if cart.taxes_included %}Tax included. {% endif %}Delivery is calculated at checkout.</p>
+        {%- if cart.taxes_included -%}<p class="pp-cart__note">Tax included.</p>{%- endif -%}
         <button class="btn" type="submit" name="checkout">Checkout</button>
         <button class="btn secondary" type="submit" name="update" data-cart-update>Update cart</button>
         {%- if shop.enabled_payment_types.size > 0 -%}<div class="payment-row">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag: class: 'payment-icon' }}{%- endfor -%}</div>{%- endif -%}
+        {% render 'pp-assure' %}
         <p class="pp-cart__note"><a class="pp-link" href="/pages/delivery-returns">Delivery &amp; returns</a> &nbsp; <a class="pp-link" href="/pages/contact">Need help?</a></p>
       </aside>
     </form>
@@ -55,6 +57,7 @@
   if(!form) return;
   var update=form.querySelector('[data-cart-update]');
   update.hidden=true;
+  form.addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(!b)return;var i=b.parentNode.querySelector('input');i.value=Math.max(0,(parseInt(i.value,10)||0)+Number(b.dataset.step));i.dispatchEvent(new Event('change',{bubbles:true}))});
   form.addEventListener('change',function(e){if(e.target.matches('[data-cart-qty]')){update.hidden=false;form.requestSubmit?form.requestSubmit(update):update.click()}});
 })();
 </script>

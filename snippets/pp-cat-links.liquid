@@ -1,0 +1,5 @@
+{%- comment -%} Links to the main categories, taken from the header menu. {%- endcomment -%}
+<nav class="pp-chips pp-chips--center" aria-label="Categories">
+  <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+  {%- for link in linklists['beauty-main-menu'].links -%}{%- for sub in link.links -%}<a href="{{ sub.url }}">{{ sub.title | escape }}</a>{%- endfor -%}{%- endfor -%}
+</nav>

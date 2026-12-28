@@ -1,4 +1,4 @@
-{%- comment -%} Light colour preview and safety guidance. Shows only on the chosen product. The preview recolours the glow of the real product photo. {%- endcomment -%}
+{%- comment -%} Light colour preview, a short benefit for each colour, and safety guidance. Shows only on the chosen product. The preview recolours the glow of the real product photo. {%- endcomment -%}
 {%- assign mask = section.settings.product -%}
 {%- if product != blank and mask != blank and product.id == mask.id -%}
 {%- assign photo = section.settings.image | default: product.featured_image -%}
@@ -28,7 +28,19 @@
           <label><input type="radio" name="pp-led-colour" value="{{ c[0] }}" data-matrix="{{ c[2] }} 0 0 0 1 0"{% if forloop.first %} checked{% endif %}><span style="--led:{{ c[1] }}" aria-hidden="true"></span><small>{{ c[0] }}</small></label>
         {%- endfor -%}
       </fieldset>
-      <p class="pp-led__note">{{ section.settings.note | escape }}</p>
+      <div class="pp-led__benefits" aria-live="polite">
+        {%- for colour in colours -%}
+          {%- liquid
+            assign c = colour | split: '|'
+            assign benefit_key = c[0] | downcase | append: '_benefit'
+            assign benefit = section.settings[benefit_key]
+          -%}
+          {%- if benefit != blank -%}
+            <p class="pp-led__benefit" data-benefit="{{ c[0] }}" style="--led:{{ c[1] }}"><strong>{{ c[0] }} light</strong>{{ benefit | escape }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <p class="pp-led__note">{{ section.settings.benefit_note | default: section.settings.note | escape }}</p>
       {%- if section.settings.safety != blank -%}
         <div class="pp-led__safety">
           <h3>{% render 'icon', name: 'shield' %}{{ section.settings.safety_heading | escape }}</h3>
@@ -40,6 +52,18 @@
   </div>
 </section>
 {%- endif -%}
+{% stylesheet %}
+.pp-led__benefits{display:grid;margin:0 0 14px;max-width:56ch}
+.pp-led__benefits .pp-led__benefit{grid-area:1/1;visibility:hidden;margin:0;padding:2px 0 2px 16px;border-left:4px solid var(--led);box-shadow:-1px 0 0 #8b7480;font-size:16px;line-height:1.55}
+.pp-led__benefit strong{display:block;margin-bottom:2px}
+.pp-led__copy:has(input[value="Red"]:checked) [data-benefit="Red"],
+.pp-led__copy:has(input[value="Yellow"]:checked) [data-benefit="Yellow"],
+.pp-led__copy:has(input[value="Green"]:checked) [data-benefit="Green"],
+.pp-led__copy:has(input[value="Cyan"]:checked) [data-benefit="Cyan"],
+.pp-led__copy:has(input[value="Blue"]:checked) [data-benefit="Blue"],
+.pp-led__copy:has(input[value="Purple"]:checked) [data-benefit="Purple"],
+.pp-led__copy:has(input[value="White"]:checked) [data-benefit="White"]{visibility:visible}
+{% endstylesheet %}
 {% schema %}
 {
   "name": "Light colour preview",
@@ -48,7 +72,16 @@
     { "type": "image_picker", "id": "image", "label": "Photo with red light", "info": "Leave empty to use the product's main photo." },
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "text", "id": "note", "label": "Preview note" },
+    { "type": "text", "id": "note", "label": "Preview note", "info": "Shown only when the benefits note is empty." },
+    { "type": "header", "content": "Benefit of each colour", "info": "Do not mention acne, rosacea or other conditions. UK rules treat those as medical claims." },
+    { "type": "textarea", "id": "red_benefit", "label": "Red", "default": "The most studied colour for the look of fine lines. In some trials, lines around the eyes looked softer with regular use." },
+    { "type": "textarea", "id": "yellow_benefit", "label": "Yellow", "default": "Studied for softer-feeling skin and the look of fine lines. The research is promising but still early." },
+    { "type": "textarea", "id": "green_benefit", "label": "Green", "default": "Often chosen for routines focused on a more even-looking tone. Research is still limited." },
+    { "type": "textarea", "id": "cyan_benefit", "label": "Cyan", "default": "A cool blue-green glow for a calm, unhurried session. No specific skin benefit has been established." },
+    { "type": "textarea", "id": "blue_benefit", "label": "Blue", "default": "Works at the skin's surface rather than deeper down. A popular choice in routines for oily-looking skin." },
+    { "type": "textarea", "id": "purple_benefit", "label": "Purple", "default": "Usually a mix of red and blue light. Choose it when you'd like a little of both in your routine." },
+    { "type": "textarea", "id": "white_benefit", "label": "White", "default": "A soft blend of colours for a simple, relaxing session. No specific skin benefit has been established." },
+    { "type": "textarea", "id": "benefit_note", "label": "Benefits note", "default": "Illustrative preview. Benefits are based on general research into LED light, not on tests of this mask. Results vary. For cosmetic use only." },
     { "type": "header", "content": "Safety", "info": "Match the supplier's manual." },
     { "type": "text", "id": "safety_heading", "label": "Heading" },
     { "type": "textarea", "id": "safety", "label": "Guidance, one per line" },

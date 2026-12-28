@@ -305,3 +305,99 @@ a.pdp-info__item:focus-visible{outline-offset:-3px}
  html:has(.pp-col .pp-filter[open]){overflow:hidden}
  .collection-grid{padding-top:16px}
 }
+
+/* Estimated arrival */
+.pdp-info em{display:block;font-style:normal;font-weight:600;color:var(--green)}
+
+/* After you order */
+.pp-steps{padding-block:var(--breath)}
+.pp-steps .section-title,.pp-help .section-title{margin:0 0 clamp(18px,1.8vw,28px)}
+.pp-steps ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);margin:0;padding:0;list-style:none}
+.pp-steps li{position:relative}
+.pp-steps li:not(:last-child):before{content:"";position:absolute;top:26px;left:64px;right:calc(-1*clamp(18px,2.4vw,40px) + 12px);border-top:2px dashed var(--pink)}
+.pp-steps i,.pp-help i{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--pink-soft)}
+.pp-steps svg,.pp-help svg,.pp-assure svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pp-steps strong{display:block;margin:16px 0 6px;font:600 17px/1.35 var(--font-heading)}
+.pp-steps p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.pp-steps .pp-link{display:inline-block;margin-top:24px}
+
+/* Help choosing */
+.pp-help{padding-block:var(--breath);background:var(--cream)}
+.pp-help__row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pp-help a{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pp-help a:hover{border-color:var(--btn)}
+.pp-help i{flex:none}
+.pp-help a span{flex:1;min-width:0;font-size:15px;line-height:1.45;color:var(--muted)}
+.pp-help strong{display:block;font:600 17px/1.35 var(--font-heading);color:var(--ink)}
+.pp-help b{font:400 26px/1 Arial,sans-serif;color:var(--btn)}
+main:has(>.shopify-section:last-child>.pp-help)~* .pp-wave{background:var(--cream)}
+
+/* Information pages */
+.pp-page{padding:clamp(14px,1.6vw,24px) 0 var(--breath);overflow-wrap:anywhere}
+.pp-page__head{padding:clamp(24px,3vw,48px) clamp(20px,3.6vw,60px);border-radius:14px;background:var(--cream)}
+.pp-page__head nav{margin-bottom:12px;font-size:14px;color:var(--muted)}
+.pp-page__head h1{margin:0;font:800 clamp(31px,3.7vw,54px)/1.08 var(--font-heading);letter-spacing:-.03em;color:var(--green);text-wrap:balance}
+.pp-page__head .rte{margin-top:14px;max-width:62ch;font-size:17px;line-height:1.55;color:var(--muted)}
+.pp-page .rte p{margin:0 0 12px;line-height:1.6}
+.pp-page .rte p:last-child,.pp-page .rte ul:last-child{margin-bottom:0}
+.pp-page__intro{margin-top:24px}
+.pp-page__parts{display:grid;gap:14px;margin-top:24px}
+.pp-page__parts--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pp-page__parts--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-page__parts article{padding:clamp(20px,2vw,32px);border:1px solid var(--line);border-radius:14px;font-size:16px;scroll-margin-top:110px}
+.pp-page__parts h2{margin:0 0 12px;font:600 20px/1.3 var(--font-heading);letter-spacing:-.012em;scroll-margin-top:120px}
+.pp-page__parts ul{margin:0 0 12px;padding-left:20px;line-height:1.55}
+.pp-page__parts li{margin:8px 0}
+.pp-page__wide{grid-column:1/-1}
+.pp-page__faq{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pp-page__faq .vk-acc__item{border:0;border-top:1px solid var(--line)}
+.pp-page__faq .vk-acc__item:first-child{border-top:0}
+.pp-page__faq summary{padding:18px 20px;font:600 17px/1.4 var(--font-heading)}
+.pp-page__faq [open] summary{background:var(--cream)}
+.pp-page__faq .vk-acc__body{max-width:80ch;padding:18px 20px}
+.pp-page__ask{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;margin:14px 0 0;padding:20px clamp(20px,2vw,32px);border-radius:14px;background:var(--cream);color:var(--muted)}
+.pp-page__ask strong{display:block;font:600 18px/1.35 var(--font-heading);color:var(--ink)}
+.page-width.pp-contact{max-width:none}
+.pp-contact form{max-width:760px}
+.pp-contact input,.pp-contact textarea{border-radius:var(--r);min-height:48px}
+.shopify-section:has(>.pp-page)+.shopify-section>.pp-steps{padding-top:0}
+.pp-chips--center{justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+/* Basket */
+.pp-assure{display:grid;gap:12px;margin:16px 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none}
+.pp-assure li{display:flex;align-items:center;gap:12px}
+.pp-assure li>span{font-size:14px;line-height:1.4;color:var(--muted)}
+.pp-assure li>span>span{display:block}
+.pp-assure strong{display:block;color:var(--ink)}
+.pp-cart .pp-cart__summary{border-radius:14px}
+.pp-cart__img{border-radius:10px}
+.pp-qty{display:inline-flex;border:1px solid #ae919e;border-radius:var(--r);background:#fff;overflow:hidden}
+.pp-qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.pp-qty button:hover{background:var(--cream)}
+.pp-cart .pp-qty input{width:42px;min-height:44px;padding:0;border:0;border-radius:0;-moz-appearance:textfield;appearance:textfield}
+.pp-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pp-qty button:focus-visible,.pp-qty input:focus-visible{outline-offset:-3px}
+.pp-cart__empty{padding:clamp(28px,4vw,56px) 20px;border-radius:14px;background:var(--cream);text-align:center}
+.pp-cart__empty>p{margin:0;font:600 19px/1.4 var(--font-heading)}
+.cd .cd-qty{border-radius:var(--r);border-color:#ae919e}
+.cd .cd-add{border-radius:var(--r);background:var(--btn)}
+.cd .cd-item-img,.cd .cd-up-img{border-radius:10px}
+
+@media(max-width:1000px){
+ .pp-page__parts--3{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .pp-steps ol{grid-template-columns:minmax(0,1fr);gap:22px}
+ .pp-steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+ .pp-steps i{width:48px;height:48px}
+ .pp-steps li:not(:last-child):before{top:52px;bottom:-18px;left:23px;right:auto;border-top:0;border-left:2px dashed var(--pink)}
+ .pp-steps strong{margin:2px 0 4px;font-size:16px}
+ .pp-help a{padding:14px}
+ .pp-help i{width:46px;height:46px}
+ .pp-page__parts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+ .pp-page__head{padding:20px 18px}
+ .pp-page__head .rte{font-size:15px}
+ .pp-page__faq summary{padding:15px 16px;font-size:16px}
+ .pp-page__faq .vk-acc__body{padding:16px}
+ .pp-page__ask .btn{width:100%}
+}

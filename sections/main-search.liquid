@@ -7,7 +7,7 @@
       <div class="grid products">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{%- render 'product-card', product: item -%}{%- endif -%}{%- endfor -%}</div>
       {%- if paginate.pages > 1 -%}<nav class="pagination" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
     {%- else -%}
-      <div class="pp-empty"><p>Nothing matched. Try a shorter word, such as “mask” or “hair”.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Shop all</a></div>
+      <div class="pp-empty"><p>Nothing matched. Try a shorter word, such as “mask” or “hair”.</p>{% render 'pp-cat-links' %}</div>
     {%- endif -%}
   {%- endpaginate -%}
 {%- endif -%}

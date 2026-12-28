@@ -11,7 +11,13 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": {}
+      "settings": {
+        "help_menu": "beauty-support-menu",
+        "help_label": "Help",
+        "explore_menu": "beauty-explore-menu",
+        "contact": "Still have a question?",
+        "contact_text": "Send it over with your order number if you have one."
+      }
     },
     "compare": {
       "type": "pp-compare",
@@ -171,10 +177,58 @@
         "text": "Filter by area, format or price, then compare up to three side by side.",
         "page": "compare-facial-devices"
       }
+    },
+    "steps": {
+      "type": "pp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "icon": "mail",
+            "title": "You order",
+            "text": "Your confirmation arrives by email. Keep it handy: it has your order number."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "icon": "box",
+            "title": "We send it",
+            "text": "Orders leave from the UK or overseas, depending on the product. We email you when yours is on its way, with tracking where available."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "icon": "truck",
+            "title": "It arrives",
+            "text": "Usually 7 to 15 working days in total. UK delivery is free on every order."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "icon": "swap",
+            "title": "Changed your mind?",
+            "text": "You have 14 days from delivery to return it. Email us first and we pay the postage."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "From your order to your door",
+        "page": "delivery-returns"
+      }
     }
   },
   "order": [
     "main",
-    "compare"
+    "compare",
+    "steps"
   ]
 }

@@ -40,7 +40,7 @@
             | image_tag: loading: 'lazy', class: 'promo-block__image', widths: '350, 500, 700', sizes: '(min-width: 1000px) 30vw, 90vw', alt: block.settings.heading | escape
           }}
         {%- else -%}
-          {%- case forloop.index0 | modulo: 3 -%}
+          {%- case forloop.index0 -%}
             {%- when 0 -%}{{ 'velkrova-product-serum.png' | asset_url | image_tag: loading: 'lazy', class: 'promo-block__image', alt: block.settings.heading | escape }}
             {%- when 1 -%}{{ 'velkrova-product-cream.png' | asset_url | image_tag: loading: 'lazy', class: 'promo-block__image', alt: block.settings.heading | escape }}
             {%- when 2 -%}{{ 'velkrova-product-pump.png' | asset_url | image_tag: loading: 'lazy', class: 'promo-block__image', alt: block.settings.heading | escape }}
@@ -122,3 +122,13 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- case forloop.index0 | modulo: 3 -%}"
+  to: "{%- case forloop.index0 -%}"
+  position: 2269..2296
+{% endcomment %}

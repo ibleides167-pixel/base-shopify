@@ -1,0 +1,38 @@
+{%- comment -%} Help choosing: up to three links with an icon. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="pp-help">
+  <div class="page-width">
+    <h2 class="section-title">{{ section.settings.heading | escape }}</h2>
+    <div class="pp-help__row">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+          <i>{% render 'benefit-icon', name: block.settings.icon %}</i>
+          <span><strong>{{ block.settings.title | escape }}</strong>{{ block.settings.text | escape }}</span>
+          <b aria-hidden="true">›</b>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Help choosing",
+  "max_blocks": 3,
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading" }],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "target", "options": [
+          { "value": "target", "label": "Target" }, { "value": "list", "label": "List" }, { "value": "book", "label": "Book" }, { "value": "smile", "label": "Smile" }, { "value": "mail", "label": "Envelope" }, { "value": "shield", "label": "Shield" }, { "value": "swap", "label": "Compare" }] },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Help choosing" }]
+}
+{% endschema %}

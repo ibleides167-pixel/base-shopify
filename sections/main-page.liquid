@@ -1,1 +1,80 @@
-<section><div class="page-width page-content"><h1 class="section-title">{{ page.title }}</h1><div class="rte">{{ page.content }}</div></div></section>{% schema %}{"name":"Main page","settings":[]}{% endschema %}
+{%- liquid
+  assign found = ''
+  assign area = ''
+  for link in section.settings.help_menu.links
+    if link.url == page.url
+      assign menu = section.settings.help_menu
+      assign area = section.settings.help_label
+      assign found = 'help'
+    endif
+  endfor
+  if found == ''
+    for link in section.settings.explore_menu.links
+      if link.url == page.url
+        assign menu = section.settings.explore_menu
+        assign found = 'explore'
+      endif
+    endfor
+  endif
+  assign parts = page.content | split: '<h2'
+  assign intro = parts[0]
+  assign count = parts.size | minus: 1
+  assign lead = false
+  if intro.size < 700 and intro != blank
+    unless intro contains '<ul' or intro contains '<table'
+      assign lead = true
+    endunless
+  endif
+-%}
+<section class="pp-page">
+  <div class="page-width">
+    <header class="pp-page__head">
+      <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">&rsaquo;</span> {% if area != '' %}{{ area | escape }}{% else %}Explore{% endif %}</nav>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if lead -%}<div class="rte">{{ intro }}</div>{%- endif -%}
+    </header>
+    {%- if found != '' -%}
+      <nav class="pp-chips" aria-label="{% if area != '' %}{{ area | escape }}{% else %}Explore{% endif %}">
+        {%- for link in menu.links -%}
+          {%- if link.url contains '/pages/' -%}<a href="{{ link.url }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+    {%- unless lead -%}<div class="rte pp-page__intro">{{ intro }}</div>{%- endunless -%}
+    {%- if count > 0 -%}
+      {%- if page.handle == 'faqs' -%}
+        <div class="pp-page__faq">
+          {%- for part in parts offset: 1 -%}
+            {%- assign bits = part | split: '</h2>' -%}
+            {%- assign question = bits[0] | split: '>' | last -%}
+            <details class="vk-acc__item"{% if forloop.first %} open{% endif %}>
+              <summary><span>{{ question }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
+              <div class="vk-acc__body rte">{{ bits[1] }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="pp-page__parts pp-page__parts--{% if count == 1 or count == 3 %}{{ count }}{% else %}2{% endif %}">
+          {%- for part in parts offset: 1 -%}
+            <article class="rte{% if part contains '<table' %} pp-page__wide{% endif %}"><h2{{ part }}</article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+    {%- if found == 'help' and page.template_suffix != 'contact' and section.settings.contact != blank -%}
+      <p class="pp-page__ask"><span><strong>{{ section.settings.contact | escape }}</strong>{{ section.settings.contact_text | escape }}</span><a class="btn" href="/pages/contact">Contact us</a></p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Main page",
+  "settings": [
+    { "type": "link_list", "id": "help_menu", "label": "Help menu", "info": "Pages in this menu show links to each other." },
+    { "type": "text", "id": "help_label", "label": "Help menu name", "default": "Help" },
+    { "type": "link_list", "id": "explore_menu", "label": "Explore menu" },
+    { "type": "text", "id": "contact", "label": "Contact heading" },
+    { "type": "text", "id": "contact_text", "label": "Contact text" }
+  ]
+}
+{% endschema %}

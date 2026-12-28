@@ -12,9 +12,50 @@
     "main": {
       "type": "main-search",
       "settings": {}
+    },
+    "help": {
+      "type": "pp-help",
+      "blocks": {
+        "h1": {
+          "type": "link",
+          "settings": {
+            "icon": "swap",
+            "title": "Compare devices",
+            "text": "See up to three side by side.",
+            "link": "/pages/compare-facial-devices"
+          }
+        },
+        "h2": {
+          "type": "link",
+          "settings": {
+            "icon": "target",
+            "title": "Shop by concern",
+            "text": "Start with what you want to do.",
+            "link": "/pages/shop-by-concern"
+          }
+        },
+        "h3": {
+          "type": "link",
+          "settings": {
+            "icon": "mail",
+            "title": "Ask us",
+            "text": "Email us your question before you buy.",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "heading": "Not sure which one to choose?"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "help"
   ]
 }

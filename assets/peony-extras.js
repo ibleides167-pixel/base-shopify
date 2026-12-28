@@ -41,6 +41,15 @@
     form.reset();filter();sync();
   });
 
+  /* Estimated arrival, counted in working days from today in London. Bank holidays: England and Wales. */
+  var OFF='2026-12-25 2026-12-28 2027-01-01 2027-03-26 2027-03-29 2027-05-03 2027-05-31 2027-08-30 2027-12-27 2027-12-28 2028-01-03 2028-04-14 2028-04-17 2028-05-01 2028-05-29 2028-08-28 2028-12-25 2028-12-26'.split(' ');
+  function arrival(n){
+    var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-'),d=new Date(Date.UTC(+p[0],p[1]-1,+p[2]));
+    while(n>0){d.setUTCDate(d.getUTCDate()+1);var w=d.getUTCDay();if(w&&w<6&&OFF.indexOf(d.toISOString().slice(0,10))<0)n--}
+    return [d.getUTCDate(),new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long'}).format(d)];
+  }
+  $$('[data-eta]').forEach(function(e){try{var a=arrival(+e.dataset.min),b=arrival(+e.dataset.max);e.textContent='Order today: estimated '+a[0]+(a[1]===b[1]?'':' '+a[1])+' to '+b[0]+' '+b[1];e.hidden=false}catch(x){}});
+
   /* Saved and recently viewed */
   var KS='peony-saved',KR='peony-seen',root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
   function read(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.filter(function(h){return /^[\w%\u0080-\uffff-]+$/.test(h)}).slice(0,12):[]}catch(e){return []}}
