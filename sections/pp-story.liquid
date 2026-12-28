@@ -11,7 +11,15 @@
         {%- if block.settings.benefits != blank -%}
           <ul>
             {%- assign lines = block.settings.benefits | newline_to_br | split: '<br />' -%}
-            {%- for line in lines -%}{%- assign b = line | strip | split: '|' -%}{%- if b.size == 2 -%}<li><strong>{{ b[0] | strip | escape }}</strong><span>{{ b[1] | strip | escape }}</span></li>{%- endif -%}{%- endfor -%}
+            {%- assign used = '|' -%}
+            {%- for line in lines -%}
+              {%- assign b = line | strip | split: '|' -%}
+              {%- if b.size < 2 -%}{%- continue -%}{%- endif -%}
+              {%- if b[2] != blank -%}{%- assign icon = b[2] | strip -%}
+              {%- else -%}{%- capture icon -%}{% render 'benefit-icon-name', text: b[0], detail: b[1], used: used %}{%- endcapture -%}{%- assign icon = icon | strip -%}{%- endif -%}
+              {%- assign used = used | append: icon | append: '|' -%}
+              <li><i>{% render 'benefit-icon', name: icon %}</i><div><strong>{{ b[0] | strip | escape }}</strong><span>{{ b[1] | strip | escape }}</span></div></li>
+            {%- endfor -%}
           </ul>
         {%- endif -%}
         {%- if block.settings.note != blank -%}<p class="pp-story__note">{{ block.settings.note | escape }}</p>{%- endif -%}
@@ -33,7 +41,7 @@
         { "type": "product", "id": "product", "label": "Product" },
         { "type": "text", "id": "heading", "label": "Heading" },
         { "type": "textarea", "id": "text", "label": "Text" },
-        { "type": "textarea", "id": "benefits", "label": "Benefits", "info": "One per line: Title | detail" },
+        { "type": "textarea", "id": "benefits", "label": "Benefits", "info": "One per line: Title | detail. The icon is chosen from the words. To set it yourself, add | and a name from snippets/benefit-icon.liquid." },
         { "type": "textarea", "id": "note", "label": "Note" }
       ]
     }

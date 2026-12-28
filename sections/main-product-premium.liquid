@@ -138,8 +138,11 @@
 
         {%- if benefits and benefits.size > 0 -%}
           <ul class="vk-benefits">
+            {%- assign used = '|' -%}
             {%- for b in benefits limit: 3 -%}
-              <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.4 3.4 7.6-7.8"/></svg><span>{{ b | strip | escape }}</span></li>
+              {%- capture icon -%}{% render 'benefit-icon-name', text: b, detail: '', used: used %}{%- endcapture -%}
+              {%- assign icon = icon | strip -%}{%- assign used = used | append: icon | append: '|' -%}
+              <li>{% render 'benefit-icon', name: icon %}<span>{{ b | strip | escape }}</span></li>
             {%- endfor -%}
           </ul>
         {%- endif -%}
@@ -274,8 +277,34 @@
           <div class="vk-acc">
             {%- if product.description != blank -%}
               <details class="vk-acc__item" open>
-                <summary><span>Description</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
-                <div class="vk-acc__body description-content">{%- if product.description contains ':</strong>' -%}{{ product.description | replace: ':</strong> ', '</strong><span>' | replace: '</li>', '</span></li>' }}{%- else -%}{{ product.description }}{%- endif -%}</div>
+                <summary><span class="vk-acc__title">{% render 'benefit-icon', name: 'book' %}Description</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
+                <div class="vk-acc__body description-content">
+                {%- if product.description contains ':</strong>' -%}
+                  {%- assign used = '|' -%}
+                  {%- assign pieces = product.description | replace: ':</strong> ', '</strong><span>' | replace: '</li>', '</span></li>' | split: '<li>' -%}
+                  {%- for piece in pieces -%}
+                    {%- if forloop.first -%}{{ piece }}
+                    {%- else -%}
+                      {%- assign halves = piece | split: '</strong>' -%}
+                      {%- assign detail = halves[1] | split: '</li>' | first -%}
+                      {%- capture icon -%}{% render 'benefit-icon-name', text: halves[0], detail: detail, used: used %}{%- endcapture -%}
+                      {%- assign icon = icon | strip -%}{%- assign used = used | append: icon | append: '|' -%}
+                      {%- assign title = halves[0] | strip_html | strip | downcase -%}
+                      {%- case title -%}
+                        {%- when 'red' -%}{%- assign dot = '#ef5366' -%}
+                        {%- when 'yellow' -%}{%- assign dot = '#f3cb55' -%}
+                        {%- when 'green' -%}{%- assign dot = '#75a981' -%}
+                        {%- when 'cyan' -%}{%- assign dot = '#62bfc8' -%}
+                        {%- when 'blue' -%}{%- assign dot = '#6584cf' -%}
+                        {%- when 'purple' -%}{%- assign dot = '#af7dc3' -%}
+                        {%- when 'white' -%}{%- assign dot = '#ffffff' -%}
+                        {%- else -%}{%- assign dot = '' -%}
+                      {%- endcase -%}
+                      <li>{%- if dot != '' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" style="fill:{{ dot }};stroke:#8b7480;stroke-width:1"/></svg>{%- else -%}{% render 'benefit-icon', name: icon %}{%- endif -%}{{ piece }}
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- else -%}{{ product.description }}{%- endif -%}
+                </div>
               </details>
             {%- endif -%}
           </div>

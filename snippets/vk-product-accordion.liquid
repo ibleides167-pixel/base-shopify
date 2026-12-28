@@ -17,7 +17,7 @@
 <div class="vk-acc">
   {%- if box != blank -%}
     <details class="vk-acc__item">
-      <summary><span>What's in the box</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+      <summary><span class="vk-acc__title">{% render 'benefit-icon', name: 'box' %}What's in the box</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
       <div class="vk-acc__body">
         <ul class="vk-acc__list">
           {%- assign box_lines = box | newline_to_br | split: '<br />' -%}
@@ -29,7 +29,7 @@
 
   {%- if specs != blank -%}
     <details class="vk-acc__item">
-      <summary><span>Specifications</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+      <summary><span class="vk-acc__title">{% render 'benefit-icon', name: 'list' %}Specifications</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
       <div class="vk-acc__body">
         <dl class="vk-acc__specs">
           {%- assign spec_lines = specs | newline_to_br | split: '<br />' -%}
@@ -50,7 +50,7 @@
 
   {%- if care != blank -%}
     <details class="vk-acc__item">
-      <summary><span>Safety &amp; precautions</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+      <summary><span class="vk-acc__title">{% render 'benefit-icon', name: 'shield' %}Safety &amp; precautions</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
       <div class="vk-acc__body">
         <ul class="vk-acc__list">
           {%- assign care_lines = care | newline_to_br | split: '<br />' -%}
@@ -61,7 +61,7 @@
   {%- endif -%}
 
   <details class="vk-acc__item">
-    <summary><span>Delivery &amp; returns</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+    <summary><span class="vk-acc__title">{% render 'benefit-icon', name: 'truck' %}Delivery &amp; returns</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
     <div class="vk-acc__body">
       <p>UK orders usually arrive in 7 to 15 working days. We dispatch from the UK or overseas, depending on the product. <a href="/pages/delivery-returns">View delivery and return information</a>.</p>
       {%- if warranty != blank -%}

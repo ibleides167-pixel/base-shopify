@@ -1,0 +1,37 @@
+{%- comment -%}
+  Chooses an icon from what a benefit says. Accepts: text, detail (optional), used (icons already in this list).
+  The first rule that matches and is not used yet wins. Text is searched before detail.
+{%- endcomment -%}
+{%- liquid
+  assign rules = "eye:under-eye,tired eyes,eye area,puffiness;heat:warm mode,warmth, heat ,heated,ceramic barrel,adjustable heat, steam;cool: cool , cools ,cool mode, cold, ice ,reusable;leaf:green tea,rosemary,gua sha;battery:cordless,rechargeable,battery,usb-c,nothing to charge,no charging;plug:plug,usb;bolt: ems ;rollers:steel ball;suction:suction,cupping,vacuum;wave:vibration,sonic;mirror:mirror, before make-up;daynight:contrast;colours:light colours;light:light setting,led light,red-light,adjustable light,brightness, led , uv ;colours:black or,white or,grey or,finish, colours ,pink or;nail:nail, gel ,gels;grid:function,four modes,modes,kit,sets,set of,configuration,together,designs;check:on your own,less manual;brush:replaces a separate;relax:unwind,relax,sofa,sitting,soothing;hand:kneading,easy to control,hands-free,you guide,handheld,easy to hold,easy-reach,fingertips,wearable;chart:trend;clock:history;phone:bluetooth, app ;target:one area,body composition,mid-lengths,large and small areas,for the scalp,directly to the scalp;shoulders:silhouette,outline,flexibility,shoulder,slouch,posture;foot:heel, foot,powered roller;razor:shav;smile:mouthpiece, dent;swap:heads,bits,textures,swap;curl:curl,rotat,winding, barrel;comb:comb,knots,detangl;drop:collagen cream;drop:collagen and peptides;adjust:adjust,speed,level,start low,pace,control,standard;shield:spf,secure,fasten;bag:travel,handbag,easy to pack,fold,gym bag,store,put away,compact,small enough,twist-up;clothes:cloth,zip,desk days;size:sizes,s to xxl, m or l , m and l ,32 mm;face: face , faces ,jawline,cheek,cleans,sections;heat:heat-styled;hair:keratin,hair,frizz,flyaway,lengths,volume,straighten;tag:budget,price,multipack;daynight:morning and night,morning or night;drop:moistur, oil ,oily,lotion,leave-in;sparkle:shine,fresh,make-up,matte,glow,plumper,clean white;check:refill, mess ,beginner,effort,flame;tube:tube;jar:jar;bottle:60 ml,bottle,packs;feather:soft,smooth,glide,gentle;clock:minute,after bathing,quicker,first step,last step,start;home:home,desk;power:one button;relax:muscle,massage" | split: ';'
+  assign found = ''
+  assign backup = ''
+  assign parts = text | append: '~~' | append: detail | split: '~~'
+  for part in parts
+    assign t = part | strip_html | downcase | replace: '.', ' ' | replace: ',', ' ' | replace: ':', ' ' | replace: ';', ' ' | replace: '(', ' ' | replace: ')', ' ' | replace: '/', ' ' | strip_newlines | replace: '  ', ' ' | strip
+    assign t = ' ' | append: t | append: ' '
+    for rule in rules
+      assign r = rule | split: ':'
+      assign words = r[1] | split: ','
+      for word in words
+        if t contains word
+          if backup == ''
+            assign backup = r[0]
+          endif
+          assign mark = '|' | append: r[0] | append: '|'
+          unless used contains mark
+            assign found = r[0]
+          endunless
+          break
+        endif
+      endfor
+      if found != ''
+        break
+      endif
+    endfor
+    if found != ''
+      break
+    endif
+  endfor
+-%}
+{%- if found != '' -%}{{ found }}{%- elsif backup != '' -%}{{ backup }}{%- else -%}sparkle{%- endif -%}

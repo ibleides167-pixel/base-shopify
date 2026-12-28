@@ -28,7 +28,7 @@
           {%- for item in pfaq -%}
             {%- if item.q != blank -%}
               <details class="vk-acc__item"{% if forloop.first %} open{% endif %}>
-                <summary><span>{{ item.q }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+                <summary><span>{{ item.q }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
                 <div class="vk-acc__body"><p>{{ item.a }}</p></div>
               </details>
             {%- endif -%}
@@ -36,7 +36,7 @@
         {%- endif -%}
         {%- for block in section.blocks -%}
           <details class="vk-acc__item"{% if forloop.first and has_pfaq == false %} open{% endif %} {{ block.shopify_attributes }}>
-            <summary><span>{{ block.settings.question }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+            <summary><span>{{ block.settings.question }}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/><path d="M10 4v12"/></svg></summary>
             <div class="vk-acc__body">{{ block.settings.answer }}</div>
           </details>
         {%- endfor -%}
