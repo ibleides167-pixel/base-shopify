@@ -7,28 +7,57 @@
     {%- assign active_count = active_count | plus: filter.active_values.size -%}
   {%- endif -%}
 {%- endfor -%}
-<section>
+{%- liquid
+  assign photo = collection.image
+  assign focus = '50% 45%'
+  for block in section.blocks
+    if block.settings.category.handle == collection.handle and block.settings.photo != blank
+      assign photo = block.settings.photo
+      assign focus = '50% 22%'
+    endif
+  endfor
+  if photo == blank and section.settings.photo != blank
+    assign photo = section.settings.photo
+    assign focus = '0% 50%'
+  endif
+  assign title = collection.title
+  if collection.handle == 'all'
+    assign title = section.settings.all_title | default: collection.title
+  endif
+-%}
+<section class="pp-col">
   <div class="page-width">
-    <div class="collection-hero{% if collection.image %} has-image{% endif %}">
-      <div class="collection-hero__copy">
-        <nav class="collection-hero__crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> &rsaquo; <a href="{{ routes.all_products_collection_url }}">Shop</a></nav>
-        <h1 class="section-title">{{ collection.title }}</h1>
-        {%- if collection.description != blank -%}<div class="collection-hero__text">{{ collection.description }}</div>{%- endif -%}
+    <div class="pp-colhero{% if photo != blank %} pp-colhero--photo{% endif %}">
+      <div class="pp-colhero__copy">
+        <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">&rsaquo;</span> {% if collection.handle == 'all' %}Shop{% else %}<a href="{{ routes.all_products_collection_url }}">Shop</a>{% endif %}</nav>
+        <h1>{{ title | escape }}</h1>
+        {%- if collection.description != blank -%}<div class="pp-colhero__text">{{ collection.description }}</div>
+        {%- elsif collection.handle == 'all' and section.settings.all_text != blank -%}<div class="pp-colhero__text"><p>{{ section.settings.all_text | escape }}</p></div>{%- endif -%}
       </div>
-      {%- if collection.image -%}
-        <div class="collection-hero__media">
-          <img src="{{ collection.image | image_url: width: 1000 }}" srcset="{{ collection.image | image_url: width: 600 }} 600w, {{ collection.image | image_url: width: 1000 }} 1000w" sizes="(max-width:900px) 100vw, 40vw" alt="{{ collection.image.alt | default: collection.title | escape }}" width="1000" height="1000" fetchpriority="high">
-        </div>
+      {%- if photo != blank -%}
+        <div class="pp-colhero__photo">{{ photo | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 760px) 40vw, 480px', loading: 'eager', fetchpriority: 'high', alt: '', style: focus | prepend: 'object-position:' }}</div>
       {%- endif -%}
     </div>
+
+    {%- if section.blocks.size > 0 -%}
+    <nav class="pp-chips" aria-label="Categories">
+      <a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>All</a>
+      {%- for block in section.blocks -%}
+        {%- assign cat = block.settings.category -%}
+        {%- if cat == blank -%}{%- continue -%}{%- endif -%}
+        <a href="{{ cat.url }}"{% if cat.handle == collection.handle %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ cat.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+    {%- endif -%}
 
     {%- if collection.all_products_count > 0 -%}
     <form class="pp-tools" action="{{ collection.url }}" method="get" data-collection-tools>
       <p class="pp-tools__count" role="status">{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</p>
       {%- if collection.filters.size > 0 -%}
         <details class="pp-filter"{% if active_count > 0 %} data-active{% endif %}>
-          <summary>Filter{% if active_count > 0 %} ({{ active_count }}){% endif %}</summary>
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M17 7h4M3 17h4M12 17h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>Filter{% if active_count > 0 %} <b>{{ active_count }}</b>{% endif %}</summary>
           <div class="pp-filter__panel">
+            <div class="pp-filter__head"><strong>Filter</strong><button type="button" data-filter-close aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
             {%- for filter in collection.filters -%}
               <fieldset>
                 <legend>{{ filter.label | escape }}</legend>
@@ -58,6 +87,20 @@
       </label>
       <noscript><button class="btn" type="submit">Apply</button></noscript>
     </form>
+    {%- if active_count > 0 -%}
+      <ul class="pp-active" aria-label="Active filters">
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+              <li><a href="{{ filter.url_to_remove }}" aria-label="Remove price filter">{%- if filter.min_value.value != blank -%}From {{ filter.min_value.value | money }}{%- endif -%}{%- if filter.max_value.value != blank -%}{% if filter.min_value.value != blank %} to {% else %}Up to {% endif %}{{ filter.max_value.value | money }}{%- endif -%} <span aria-hidden="true">&times;</span></a></li>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}<li><a href="{{ value.url_to_remove }}" aria-label="Remove filter: {{ value.label | escape }}">{{ value.label | escape }} <span aria-hidden="true">&times;</span></a></li>{%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <li><a class="pp-active__clear" href="{{ collection.url }}?sort_by={{ sort_by }}">Clear all</a></li>
+      </ul>
+    {%- endif -%}
     {%- endif -%}
 
     {%- paginate collection.products by 24 -%}
@@ -88,19 +131,56 @@
   form.addEventListener('submit',function(){form.querySelectorAll('input[type=number]').forEach(function(i){if(!i.value)i.disabled=true})});
   window.addEventListener('pageshow',function(){form.querySelectorAll('input[type=number]').forEach(function(i){i.disabled=false})});
   document.addEventListener('click',function(e){var d=form.querySelector('.pp-filter');if(d&&d.open&&!d.contains(e.target))d.open=false});
+  var close=form.querySelector('[data-filter-close]');if(close)close.addEventListener('click',function(){var d=form.querySelector('.pp-filter');d.open=false;d.querySelector('summary').focus()});
+  /* On a phone the panel is a sheet: a tap on the dark area closes it. */
+  var sheet=form.querySelector('.pp-filter');if(sheet)sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.open=false});
+  var on=document.querySelector('.pp-chips [aria-current]');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-16;
   form.addEventListener('keydown',function(e){var d=form.querySelector('.pp-filter');if(e.key==='Escape'&&d&&d.open){d.open=false;d.querySelector('summary').focus()}});
 })();
 </script>
-<style>
-  .collection-hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;margin:clamp(18px,3vw,36px) 0 clamp(8px,1.5vw,16px);padding:clamp(24px,3.5vw,44px);background:var(--cream);border-radius:16px;text-align:center}
-  .collection-hero.has-image{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);text-align:left;padding:0 0 0 clamp(24px,4vw,56px);overflow:hidden}
-  .collection-hero__crumbs{font-size:12px;color:var(--muted);margin-bottom:12px}
-  .collection-hero .section-title{margin:0}
-  .collection-hero__text{margin:12px 0 0;max-width:58ch;font-size:15px;line-height:1.65;color:var(--muted)}
-  .collection-hero:not(.has-image) .collection-hero__text{margin-inline:auto}
-  .collection-hero__text p{margin:0}
-  .collection-hero__media{aspect-ratio:4/3;height:100%;max-height:360px;width:100%;overflow:hidden}
-  .collection-hero__media img{width:100%;height:100%;object-fit:cover}
-  .collection-grid{padding-top:clamp(16px,2vw,28px)}
-</style>
-{% schema %}{"name":"Main collection","settings":[]}{% endschema %}
+{% schema %}
+{
+  "name": "Main collection",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Shop all page"
+    },
+    {
+      "type": "text",
+      "id": "all_title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "all_text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo for pages without one"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "category",
+          "label": "Category"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Header photo",
+          "info": "Leave empty to use the category's own image."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

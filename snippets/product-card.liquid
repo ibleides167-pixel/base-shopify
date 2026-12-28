@@ -55,6 +55,8 @@
     {%- else -%}
       <div class="card-buy"><a class="card-buy__btn" href="{{ product.url }}" aria-label="Choose options for {{ product.title | escape }}">Choose options</a></div>
     {%- endif -%}
+  {%- else -%}
+    <div class="card-buy"><a class="card-buy__btn card-buy__btn--quiet" href="{{ product.url }}" aria-label="View {{ product.title | escape }}">View product</a></div>
   {%- endif -%}
 </article>
 {%- endif -%}

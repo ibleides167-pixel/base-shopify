@@ -11,7 +11,44 @@
   "sections": {
     "main": {
       "type": "main-collection",
-      "settings": {}
+      "settings": {
+        "all_title": "Shop all",
+        "all_text": "Beauty tools for skin, hair and body, all in one place.",
+        "photo": "shopify://shop_images/peony-newsletter-floral-png-webp.webp"
+      },
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "category": "face-skin"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "category": "hair-scalp",
+            "photo": "shopify://shop_images/peony-pulse-heated-brush-campaign-mobile-portrait-png-webp.webp"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "category": "body-care"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "category": "wellness"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
     }
   },
   "order": [
