@@ -1,6 +1,6 @@
 /* Velkrova - refinement layer (loaded after theme.css) */
 :root{
-  --font-heading:'Marcellus',Georgia,serif;
+  --font-heading:'Poppins',-apple-system,'Helvetica Neue',Arial,sans-serif;
   --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
   --line:#e8e3dc;--page:1240px;
 }
