@@ -74,27 +74,28 @@
           "type": "item",
           "settings": {
             "category": "face-skin",
-            "photo": "shopify://shop_images/peony-face-neck-concept-natural-model-v1-png-webp.webp"
+            "photo": "shopify://shop_images/peony-category-face-skin.webp"
           }
         },
         "b1": {
           "type": "item",
           "settings": {
             "category": "hair-scalp",
-            "photo": "shopify://shop_images/peony-pulse-heated-brush-campaign-mobile-portrait-png-webp.webp"
+            "photo": "shopify://shop_images/peony-category-hair-scalp.webp"
           }
         },
         "b2": {
           "type": "item",
           "settings": {
             "category": "body-care",
-            "photo": "shopify://shop_images/peony-pulse-n7-campaign-mobile-png-webp.webp"
+            "photo": "shopify://shop_images/peony-category-body-massage.webp"
           }
         },
         "b3": {
           "type": "item",
           "settings": {
-            "category": "wellness"
+            "category": "wellness",
+            "photo": "shopify://shop_images/peony-category-beauty-wellness.webp"
           }
         }
       },
@@ -283,7 +284,7 @@
     "welcome": {
       "type": "pp-welcome",
       "settings": {
-        "image": "shopify://shop_images/peony-led-evening-mobile.jpg",
+        "image": "shopify://shop_images/peony-welcome-evening-tea.webp",
         "title": "Welcome to Peony & Pulse",
         "text": "<p>Good beauty technology should make your routine feel simpler, not more complicated.</p><p><strong>Tools for skin, hair and body, at home and in your own time.</strong></p>",
         "label": "Our story",

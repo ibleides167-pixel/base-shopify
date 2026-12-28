@@ -20,26 +20,33 @@
         "c1": {
           "type": "category",
           "settings": {
-            "category": "face-skin"
+            "category": "face-skin",
+            "photo": "shopify://shop_images/peony-category-face-skin.webp",
+            "focus": 30
           }
         },
         "c2": {
           "type": "category",
           "settings": {
             "category": "hair-scalp",
-            "photo": "shopify://shop_images/peony-pulse-heated-brush-campaign-mobile-portrait-png-webp.webp"
+            "photo": "shopify://shop_images/peony-category-hair-scalp.webp",
+            "focus": 30
           }
         },
         "c3": {
           "type": "category",
           "settings": {
-            "category": "body-care"
+            "category": "body-care",
+            "photo": "shopify://shop_images/peony-category-body-massage.webp",
+            "focus": 5
           }
         },
         "c4": {
           "type": "category",
           "settings": {
-            "category": "wellness"
+            "category": "wellness",
+            "photo": "shopify://shop_images/peony-category-beauty-wellness.webp",
+            "focus": 50
           }
         }
       },

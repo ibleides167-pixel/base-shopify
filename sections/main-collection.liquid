@@ -13,13 +13,14 @@
   for block in section.blocks
     if block.settings.category.handle == collection.handle and block.settings.photo != blank
       assign photo = block.settings.photo
-      assign focus = '50% 22%'
+      assign focus = block.settings.focus | default: 22 | prepend: '50% ' | append: '%'
     endif
   endfor
   if photo == blank and section.settings.photo != blank
     assign photo = section.settings.photo
     assign focus = '0% 50%'
   endif
+  assign focus_style = focus | prepend: 'object-position:'
   assign title = collection.title
   if collection.handle == 'all'
     assign title = section.settings.all_title | default: collection.title
@@ -35,7 +36,7 @@
         {%- elsif collection.handle == 'all' and section.settings.all_text != blank -%}<div class="pp-colhero__text"><p>{{ section.settings.all_text | escape }}</p></div>{%- endif -%}
       </div>
       {%- if photo != blank -%}
-        <div class="pp-colhero__photo">{{ photo | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 760px) 40vw, 480px', loading: 'eager', fetchpriority: 'high', alt: '', style: focus | prepend: 'object-position:' }}</div>
+        <div class="pp-colhero__photo">{{ photo | image_url: width: 1200 | image_tag: widths: '400,600,900,1200', sizes: '(max-width: 760px) 40vw, 480px', loading: 'eager', fetchpriority: 'high', alt: '', style: focus_style }}</div>
       {%- endif -%}
     </div>
 
@@ -178,6 +179,16 @@
           "id": "photo",
           "label": "Header photo",
           "info": "Leave empty to use the category's own image."
+        },
+        {
+          "type": "range",
+          "id": "focus",
+          "label": "Photo position, top to bottom",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 20
         }
       ]
     }
