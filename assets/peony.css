@@ -283,3 +283,8 @@ body:has(.sticky-atc) .pp-foot{padding-bottom:104px}
 .pp-copy h1,.pp-head h2,.section-title,.vk-pfaq .vk-pfaq__title,.cd .cd-head h2,.hero-copy h2,.hero h1,.product-title,.description-content h2,.pp-cats a>span,.pp-process h3,.page-content .rte h2,.pp-signature a{font-weight:700}
 .card-content h3,.product-card h3,.pp-cat-title,.category-card h3{font-weight:600}
 .wordmark{font-weight:700;letter-spacing:.03em}
+
+/* ---- Polish: footer text + offer heading weight on pink ---- */
+.site-footer .footer-links{color:#ffe3f1}
+.site-footer .footer-bottom{color:rgba(255,255,255,.78)}
+.offer-copy h2,.spot__title{font-weight:700}
