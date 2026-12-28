@@ -67,11 +67,7 @@
       "type": "pp-routines",
       "settings": {
         "title": "Shop by routine",
-        "more": "/pages/shop-by-concern",
-        "label": "Shop by concern",
-        "text": "Pick the part of your evening you want to start with.",
-        "label_2": "Compare devices",
-        "more_2": "/pages/compare-facial-devices"
+        "text": "Pick the part of your evening you want to start with."
       },
       "blocks": {
         "b0": {
@@ -300,6 +296,94 @@
         "saved": "Saved for later",
         "seen": "Recently viewed"
       }
+    },
+    "help": {
+      "type": "pp-help",
+      "blocks": {
+        "h1": {
+          "type": "link",
+          "settings": {
+            "icon": "swap",
+            "title": "Compare devices",
+            "text": "See up to three side by side.",
+            "link": "/pages/compare-facial-devices"
+          }
+        },
+        "h2": {
+          "type": "link",
+          "settings": {
+            "icon": "target",
+            "title": "Shop by concern",
+            "text": "Start with what you want to do.",
+            "link": "/pages/shop-by-concern"
+          }
+        },
+        "h3": {
+          "type": "link",
+          "settings": {
+            "icon": "mail",
+            "title": "Ask us",
+            "text": "Email us your question before you buy.",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2",
+        "h3"
+      ],
+      "settings": {
+        "heading": "Not sure which one to choose?"
+      }
+    },
+    "steps": {
+      "type": "pp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "icon": "mail",
+            "title": "You order",
+            "text": "Your confirmation arrives by email. Keep it handy: it has your order number."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "icon": "box",
+            "title": "We send it",
+            "text": "Orders leave from the UK or overseas, depending on the product. We email you when yours is on its way, with tracking where available."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "icon": "truck",
+            "title": "It arrives",
+            "text": "Usually 7 to 15 working days in total. UK delivery is free on every order."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "icon": "swap",
+            "title": "Changed your mind?",
+            "text": "You have 14 days from delivery to return it. Email us first and we pay the postage."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {
+        "heading": "From your order to your door",
+        "label": "Delivery and returns in full",
+        "link": "/pages/delivery-returns"
+      }
     }
   },
   "order": [
@@ -308,8 +392,10 @@
     "edit",
     "faq",
     "category",
+    "help",
     "set",
     "guide",
+    "steps",
     "welcome",
     "recent",
     "newsletter"

@@ -401,3 +401,7 @@ main:has(>.shopify-section:last-child>.pp-help)~* .pp-wave{background:var(--crea
  .pp-page__faq .vk-acc__body{padding:16px}
  .pp-page__ask .btn{width:100%}
 }
+
+/* Home: help choosing continues the category area */
+.shopify-section:has(>.pp-worlds)+.shopify-section>.pp-help{padding-top:0}
+.shopify-section:has(>.pp-steps)+.shopify-section>.pp-welcome{padding-top:0}
